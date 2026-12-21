@@ -194,6 +194,7 @@ Access: **Tools › Suppliers imports**
    - **Devices not imported**: assets whose warranty has never been imported
    - **Devices already imported**: assets whose warranty was imported successfully
    - **Devices with import error**: assets whose import failed
+   - **Devices imported without warranty start date**: imported assets whose financial information has no warranty start date (or no financial information); their warranty end is unknown. They can be **imported again** directly: the previous import is cleared, then done again.
 4. Click **Search**.
 5. The list displays matching assets with: name, entity (multi-entity mode), serial number, model number (PN), current infocoms, supplier, warranty duration, link to the manufacturer's website, status.
 6. Check the assets to import and use the **mass action**:

@@ -344,6 +344,10 @@ class PostImport extends CommonDBTM
                 continue;
             }
 
+            // Imported without warranty start date: the previous import is forgotten, then done again
+            if ($log->canBeImportedAgain($itemtype, (int) $key)) {
+                $log->reinitializeImport($itemtype, (int) $key);
+            }
             $already_imported = $log->checkIfAlreadyImported($itemtype, $key);
             if (!$already_imported) {
                 $result = self::seePostImportForProgress(
