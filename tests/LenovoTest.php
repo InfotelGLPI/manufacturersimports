@@ -53,8 +53,17 @@ class LenovoTest extends TestCase
         $info = $this->lenovo->getSupplierInfo('ABCD1234');
 
         $this->assertSame(Config::LENOVO, $info['name']);
-        $this->assertStringContainsString('ABCD1234', $info['url']);
-        $this->assertStringContainsString('ABCD1234', $info['supplier_url']);
+        // Warranty API (the public page refuses curl), the public page for the user
+        $this->assertSame('https://supportapi.lenovo.com/v2.5/warranty?Serial=ABCD1234', $info['url']);
+        $this->assertStringStartsWith('https://supportapi.lenovo.com/v2.5/warranty', $info['supplier_url']);
+        $this->assertSame('https://pcsupport.lenovo.com/products/ABCD1234/warranty', $info['url_web']);
+    }
+
+    public function testGetSupplierInfoEncodesTheSerial(): void
+    {
+        $info = $this->lenovo->getSupplierInfo('AB/CD 12');
+
+        $this->assertSame('https://supportapi.lenovo.com/v2.5/warranty?Serial=AB%2FCD%2012', $info['url']);
     }
 
     public function testGetSearchFieldReturnsFalse(): void
@@ -229,5 +238,72 @@ class LenovoTest extends TestCase
         $result = $this->lenovo->getWarrantyInfo($page);
 
         $this->assertLessThanOrEqual(254, strlen($result));
+    }
+    // Warranty API (v2.5) --------------------------------------------------
+
+    // Answer of https://supportapi.lenovo.com/v2.5/warranty?Serial=...
+    private function buildApiAnswer(array $data): string
+    {
+        return json_encode($data + ['Serial' => 'ABCD1234', 'InWarranty' => true]);
+    }
+
+    public function testApiBuyDateIsThePurchaseDate(): void
+    {
+        $answer = $this->buildApiAnswer([
+            'Purchased' => '2021-04-12T00:00:00Z',
+            'Shipped'   => '2021-04-01T00:00:00Z',
+            'Warranty'  => [
+                ['Type' => 'BASE', 'Name' => 'Depot', 'Start' => '2021-04-20T00:00:00Z', 'End' => '2024-04-19T00:00:00Z'],
+            ],
+        ]);
+
+        $this->assertSame('2021-04-12', $this->lenovo->getBuyDate($answer));
+    }
+
+    public function testApiBuyDateFallsBackToBaseWarrantyThenShipped(): void
+    {
+        $with_base = $this->buildApiAnswer([
+            'Shipped'  => '2021-04-01T00:00:00Z',
+            'Warranty' => [
+                ['Type' => 'UPGRADE', 'Name' => 'Onsite', 'Start' => '2022-01-01T00:00:00Z', 'End' => '2026-01-01T00:00:00Z'],
+                ['Type' => 'BASE', 'Name' => 'Depot', 'Start' => '2021-04-20T00:00:00Z', 'End' => '2024-04-19T00:00:00Z'],
+            ],
+        ]);
+        $this->assertSame('2021-04-20', $this->lenovo->getBuyDate($with_base));
+
+        $shipped_only = $this->buildApiAnswer(['Shipped' => '2021-04-01T00:00:00Z', 'Warranty' => []]);
+        $this->assertSame('2021-04-01', $this->lenovo->getBuyDate($shipped_only));
+    }
+
+    public function testApiDatesAndInfoComeFromTheWarrantyEndingLast(): void
+    {
+        $answer = $this->buildApiAnswer([
+            'Purchased' => '2021-04-12T00:00:00Z',
+            'Warranty'  => [
+                ['Type' => 'BASE', 'Name' => 'Depot', 'Start' => '2021-04-20T00:00:00Z', 'End' => '2024-04-19T00:00:00Z'],
+                ['Type' => 'UPGRADE', 'Name' => 'Premier Support', 'Start' => '2024-04-20T00:00:00Z', 'End' => '2026-04-19T00:00:00Z'],
+            ],
+        ]);
+
+        $this->assertSame('2024-04-20', $this->lenovo->getStartDate($answer));
+        $this->assertSame('2026-04-19', $this->lenovo->getExpirationDate($answer));
+        $this->assertSame('UPGRADE - Premier Support', $this->lenovo->getWarrantyInfo($answer));
+    }
+
+    public function testApiAnswerWithoutWarrantyGivesEmptyDates(): void
+    {
+        $answer = $this->buildApiAnswer(['Warranty' => []]);
+
+        $this->assertSame('0000-00-00', $this->lenovo->getBuyDate($answer));
+        $this->assertSame('0000-00-00', $this->lenovo->getExpirationDate($answer));
+        $this->assertSame('', $this->lenovo->getWarrantyInfo($answer));
+    }
+
+    public function testApiErrorAnswerGivesEmptyDates(): void
+    {
+        // Wrong or missing ClientID: the API answers an error, without warranty
+        $this->assertSame('0000-00-00', $this->lenovo->getExpirationDate('{"ErrorCode":401,"ErrorMessage":"Unauthorized"}'));
+        $this->assertSame('0000-00-00', $this->lenovo->getExpirationDate(''));
+        $this->assertSame('', $this->lenovo->getWarrantyInfo('not json'));
     }
 }

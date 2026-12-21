@@ -243,7 +243,7 @@ Lors d'un import réussi, les champs suivants des **informations financières et
 | **Informations garantie** | Informations complémentaires sur la garantie (type, niveau de service) |
 | **Commentaire** | Ligne ajoutée si « Ajouter une ligne de commentaire » est activé |
 
-Un **document GLPI** (page HTML du site fabricant) peut être automatiquement créé et lié au matériel (Fujitsu, Toshiba, Lenovo, Wortmann AG uniquement — pas Dell ni HP).
+Un **document GLPI** (page HTML du site fabricant) peut être automatiquement créé et lié au matériel (Fujitsu, Toshiba, Wortmann AG uniquement — pas Dell, HP ni Lenovo, qui répondent par une API).
 
 ---
 

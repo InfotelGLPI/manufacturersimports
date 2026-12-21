@@ -243,7 +243,7 @@ When an import succeeds, the following fields in the asset's **Financial and adm
 | **Warranty information** | Additional warranty information (type, service level) |
 | **Comment** | Line appended if "Add a comment line" is enabled |
 
-A **GLPI document** (HTML page from the manufacturer's site) can be automatically created and linked to the asset (Fujitsu, Toshiba, Lenovo, Wortmann AG only — not Dell or HP).
+A **GLPI document** (HTML page from the manufacturer's site) can be automatically created and linked to the asset (Fujitsu, Toshiba, Wortmann AG only — not Dell, HP or Lenovo, which answer through an API).
 
 ---
 

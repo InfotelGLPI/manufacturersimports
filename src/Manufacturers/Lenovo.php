@@ -89,169 +89,126 @@ class Lenovo extends Manufacturer
         $supplierUrl = null
     ) {
 
-        $info["name"]         = Config::LENOVO;
         $serial_path          = rawurlencode((string) $compSerial);
-        $info["supplier_url"] = "https://pcsupport.lenovo.com/products/$serial_path/warranty";
-        //      $info["url"]          = $supplierUrl . $compSerial."?machineType=&btnSubmit";
-        $info["url"]     = "https://pcsupport.lenovo.com/products/$serial_path/warranty";
-        $info["url_web"] = "https://pcsupport.lenovo.com/products/$serial_path/warranty";
+        $info["name"]         = Config::LENOVO;
+        // Lenovo Warranty API (header "ClientID" = supplier key) : the public page
+        // pcsupport.lenovo.com is behind an anti-bot protection that refuses curl (HTTP 403).
+        $info["supplier_url"] = "https://supportapi.lenovo.com/v2.5/warranty?Serial=";
+        $info["url"]          = "https://supportapi.lenovo.com/v2.5/warranty?Serial=" . $serial_path;
+        // Link shown to the user: the public warranty page, opened in a browser
+        $info["url_web"]      = "https://pcsupport.lenovo.com/products/$serial_path/warranty";
         return $info;
     }
 
     /**
-     * @see Manufacturer::getBuyDate()
+     * Normalise the supplier answer: JSON of the Warranty API (v2.5), or the
+     * former pcsupport HTML page (window.ds_warranties) as a fallback.
+     *
+     * @param string $contents
+     *
+     * @return array{buy: string, start: string, end: string, info: string}
      */
+    private static function parseWarranties($contents)
+    {
+        $result = ['buy' => '', 'start' => '', 'end' => '', 'info' => ''];
+        if (!is_string($contents) || $contents === '') {
+            return $result;
+        }
+
+        $warranties = [];
+        $data       = json_decode($contents, true);
+        if (is_array($data) && isset($data['Warranty']) && is_array($data['Warranty'])) {
+            // Warranty API
+            foreach ($data['Warranty'] as $warranty) {
+                if (is_array($warranty)) {
+                    $warranties[] = $warranty;
+                }
+            }
+            $buy = $data['Purchased'] ?? '';
+            if (empty($buy)) {
+                foreach ($warranties as $warranty) {
+                    if (($warranty['Type'] ?? '') === 'BASE' && !empty($warranty['Start'])) {
+                        $buy = $warranty['Start'];
+                        break;
+                    }
+                }
+            }
+            if (empty($buy)) {
+                $buy = $data['Shipped'] ?? '';
+            }
+            $result['buy'] = self::toDate($buy);
+        } else {
+            // Former pcsupport page
+            $json = stristr($contents, 'window.ds_warranties');
+            if ($json === false) {
+                return $result;
+            }
+            $json = substr($json, strlen('window.ds_warranties || '));
+            $json = strtok($json, ";");
+            $data = json_decode((string) $json, true);
+            if (!is_array($data)) {
+                return $result;
+            }
+            foreach (['BaseWarranties', 'UpmaWarranties'] as $list) {
+                foreach ($data[$list] ?? [] as $warranty) {
+                    if (is_array($warranty) && ($warranty['Category'] ?? '') === 'MACHINE') {
+                        $warranties[] = $warranty;
+                    }
+                }
+            }
+            $buy = '';
+            foreach ($data['BaseWarranties'] ?? [] as $warranty) {
+                if (is_array($warranty) && ($warranty['Category'] ?? '') === 'MACHINE') {
+                    $buy = $warranty['Start'] ?? '';
+                }
+            }
+            if (empty($buy) && !empty($data['Shiped'])) {
+                $buy = $data['Shiped'];
+            }
+            $result['buy'] = self::toDate($buy);
+        }
+
+        // The warranty that ends last gives the start, the end and the description
+        $maxEnd = 0;
+        foreach ($warranties as $warranty) {
+            $end = strtotime(trim((string) ($warranty['End'] ?? '')));
+            if ($end !== false && $end > $maxEnd) {
+                $maxEnd          = $end;
+                $result['end']   = date('Y-m-d', $end);
+                $result['start'] = self::toDate($warranty['Start'] ?? '');
+                $result['info']  = trim(($warranty['Type'] ?? '') . ' - ' . ($warranty['Name'] ?? ''), ' -');
+            }
+        }
+        if (strlen($result['info']) > 255) {
+            $result['info'] = substr($result['info'], 0, 254);
+        }
+
+        return $result;
+    }
+
+    private static function toDate($value)
+    {
+        $time = strtotime(trim((string) $value));
+        return $time === false ? '' : date('Y-m-d', $time);
+    }
+
     public function getBuyDate($contents)
     {
-
-        $json = stristr($contents, 'window.ds_warranties');
-        $json = substr($json, strlen('window.ds_warranties || '));
-        $json = strtok($json, ";");
-        $data = json_decode($json, true);
-        $myDate = '';
-        if (isset($data['BaseWarranties']) && !empty($data['BaseWarranties'])) {
-            foreach ($data['BaseWarranties'] as $warranty) {
-                if (!empty($warranty['Category']) && $warranty['Category'] == 'MACHINE') {
-                    $myDate = $warranty["Start"];
-                }
-            }
-        }
-        if (empty($myDate) && !empty($data['Shiped'])) {
-            $myDate = $data['Shiped'];
-        }
-        $myDate = PostImport::checkDate($myDate);
-        return $myDate;
+        return PostImport::checkDate(self::parseWarranties($contents)['buy']);
     }
 
-    /**
-     * @see Manufacturer::getStartDate()
-     */
     public function getStartDate($contents)
     {
-
-        $json = stristr($contents, 'window.ds_warranties');
-        $json = substr($json, strlen('window.ds_warranties || '));
-        $json = strtok($json, ";");
-        $data = json_decode($json, true);
-        $myDate = "";
-        $maxEnd = 0;
-        $start  = '';
-        if (isset($data['BaseWarranties']) && !empty($data['BaseWarranties'])) {
-            foreach ($data['BaseWarranties'] as $warranty) {
-                if (!empty($warranty['Category']) && $warranty['Category'] == 'MACHINE') {
-                    $myDate  = trim($warranty['End']);
-                    $dateEnd = strtotime($myDate);
-                    if ($dateEnd > $maxEnd) {
-                        $maxEnd = $dateEnd;
-                        $start  = strtotime(trim($warranty['Start']));
-                    }
-                }
-            }
-
-        }
-        if (isset($data['UpmaWarranties']) && !empty($data['UpmaWarranties'])) {
-            foreach ($data['UpmaWarranties'] as $warranty) {
-                if (!empty($warranty['Category']) && $warranty['Category'] == 'MACHINE') {
-                    $myDate  = trim($warranty['End']);
-                    $dateEnd = strtotime($myDate);
-                    if ($dateEnd > $maxEnd) {
-                        $maxEnd = $dateEnd;
-                        $start  = strtotime(trim($warranty['Start']));
-                    }
-                }
-            }
-        }
-
-        if (!empty($start)) {
-            $myDate = date("Y-m-d", $start);
-        }
-        return PostImport::checkDate($myDate);
+        return PostImport::checkDate(self::parseWarranties($contents)['start']);
     }
 
-    /**
-     * @see Manufacturer::getExpirationDate()
-     */
     public function getExpirationDate($contents)
     {
-
-        $json = stristr($contents, 'window.ds_warranties');
-        $json = substr($json, strlen('window.ds_warranties || '));
-        $json = strtok($json, ";");
-        $data = json_decode($json, true);
-        $myDate = "";
-        $maxEnd = 0;
-        $start  = '';
-        if (isset($data['BaseWarranties']) && !empty($data['BaseWarranties'])) {
-            foreach ($data['BaseWarranties'] as $warranty) {
-                if (!empty($warranty['Category']) && $warranty['Category'] == 'MACHINE') {
-                    $myDate  = trim($warranty['End']);
-                    $dateEnd = strtotime($myDate);
-                    if ($dateEnd > $maxEnd) {
-                        $maxEnd = $dateEnd;
-                        $start  = strtotime(trim($warranty['Start']));
-                    }
-                }
-            }
-
-        }
-        if (isset($data['UpmaWarranties']) && !empty($data['UpmaWarranties'])) {
-            foreach ($data['UpmaWarranties'] as $warranty) {
-                if (!empty($warranty['Category']) && $warranty['Category'] == 'MACHINE') {
-                    $myDate  = trim($warranty['End']);
-                    $dateEnd = strtotime($myDate);
-                    if ($dateEnd > $maxEnd) {
-                        $maxEnd = $dateEnd;
-                        $start  = strtotime(trim($warranty['Start']));
-                    }
-                }
-            }
-
-        }
-        if (!empty($maxEnd)) {
-            $myDate = date("Y-m-d", $maxEnd);
-        }
-        return PostImport::checkDate($myDate);
+        return PostImport::checkDate(self::parseWarranties($contents)['end']);
     }
 
-    /**
-     * @see Manufacturer::getWarrantyInfo()
-     */
     public function getWarrantyInfo($contents)
     {
-
-        $json = stristr($contents, 'window.ds_warranties');
-        $json = substr($json, strlen('window.ds_warranties || '));
-        $json = strtok($json, ";");
-        $data = json_decode($json, true);
-        $myDate = "";
-        $warranty_desc = "";
-        if (isset($data['BaseWarranties']) && !empty($data['BaseWarranties'])) {
-            foreach ($data['BaseWarranties'] as $warranty) {
-                if (!empty($warranty['Category']) && $warranty['Category'] == 'MACHINE') {
-                    #if (!empty($warranty['Description'])) {
-                    #        $warranty_desc = $warranty['Description'];
-                    #} else {
-                    $warranty_desc = $warranty["Type"] . " - " . $warranty["Name"];
-                    #}
-                }
-            }
-
-        }
-        if (isset($data['UpmaWarranties']) && !empty($data['UpmaWarranties'])) {
-            foreach ($data['UpmaWarranties'] as $warranty) {
-                if (!empty($warranty['Category']) && $warranty['Category'] == 'MACHINE') {
-                    #if (!empty($warranty['Description'])) {
-                    #        $warranty_desc = $warranty['Description'];
-                    #} else {
-                    $warranty_desc = $warranty["Type"] . " - " . $warranty["Name"];
-                    #}
-                }
-            }
-
-        }
-        if (strlen($warranty_desc) > 255) {
-            $warranty_desc = substr($warranty_desc, 0, 254);
-        }
-        return $warranty_desc;
+        return self::parseWarranties($contents)['info'];
     }
 }
