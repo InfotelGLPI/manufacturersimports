@@ -27,7 +27,7 @@
  * --------------------------------------------------------------------------
  */
 
-define('PLUGIN_MANUFACTURERSIMPORTS_VERSION', '3.1.14');
+define('PLUGIN_MANUFACTURERSIMPORTS_VERSION', '3.1.15');
 
 global $CFG_GLPI;
 
