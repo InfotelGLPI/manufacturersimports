@@ -816,8 +816,10 @@ class PostImport extends CommonDBTM
             if ($adddoc != 0
                 // The cron has no user profile: only an interactive user needs the Document right
                 && (Session::isCron() || Document::canCreate())
+                // API manufacturers: their answer is JSON, not a page to keep (Lenovo: Warranty API, see #181)
                 && $suppliername != Config::DELL
-                && $suppliername != Config::HP) {
+                && $suppliername != Config::HP
+                && $suppliername != Config::LENOVO) {
                 $options                = ["itemtype"     => $values['type'],
                     "ID"           => $values['ID'],
                     "url"          => $values['url'],
