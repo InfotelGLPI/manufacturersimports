@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GLPI Project - manufacturersimports plugin\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-01 18:50+0000\n"
+"POT-Creation-Date: 2026-12-21 12:37+0000\n"
 "PO-Revision-Date: 2020-01-17 15:32+0000\n"
 "Last-Translator: Kevin HAINRY <kevin.hainry@infotel.com>\n"
 "Language-Team: Russian (Russia) (http://www.transifex.com/infotelGLPI/"
@@ -78,7 +78,7 @@ msgid "Connection failed/data download from manufacturer web site"
 msgstr ""
 "Не удалось установить соединение загрузки/данных с веб-сайта производителя"
 
-#: src/PostImport.php:89 front/config.form.php:90
+#: front/config.form.php:90 src/PostImport.php:89
 msgid "Curl PHP package not installed"
 msgstr "Пакет Curl PHP не установлен"
 
@@ -107,11 +107,11 @@ msgstr ""
 msgid "Import"
 msgstr ""
 
-#: src/Import.php:175 src/PostImport.php:361
+#: src/PostImport.php:361 src/Import.php:175
 msgid "Import OK"
 msgstr "Импорт выполнен"
 
-#: src/Import.php:178 src/PostImport.php:366
+#: src/PostImport.php:366 src/Import.php:178
 msgid "Import failed"
 msgstr "Импорт не удался"
 
@@ -119,7 +119,7 @@ msgstr "Импорт не удался"
 msgid "Import in progress"
 msgstr "Выполняется импорт"
 
-#: src/PostImport.php:889 src/PostImport.php:896
+#: src/PostImport.php:891 src/PostImport.php:898
 msgid "Imported from"
 msgstr ""
 
@@ -133,7 +133,7 @@ msgstr ""
 msgid "Importing from %s"
 msgstr ""
 
-#: src/PostImport.php:111 front/config.form.php:86
+#: front/config.form.php:86 src/PostImport.php:111
 msgid "Invalid or forbidden URL"
 msgstr ""
 
@@ -207,7 +207,7 @@ msgstr ""
 msgid "Please activate the plugin"
 msgstr "Активируйте плагин"
 
-#: ⁨standard input⁩:87 ⁨standard input⁩:31 ⁨standard input⁩:53
+#: ⁨standard input⁩:53 ⁨standard input⁩:87 ⁨standard input⁩:31
 msgctxt "button"
 msgid "Post"
 msgstr ""
@@ -251,8 +251,8 @@ msgstr ""
 msgid "Supplier attached"
 msgstr "Поставщик добавлен"
 
-#: src/PreImport.php:65 src/Menu.php:52 src/Profile.php:126 setup.php:90
-#: front/massiveaction.php:44
+#: front/massiveaction.php:44 setup.php:90 src/Profile.php:126
+#: src/PreImport.php:65 src/Menu.php:52
 msgid "Suppliers import"
 msgid_plural "Suppliers imports"
 msgstr[0] "Импорт поставщиков"
@@ -307,7 +307,7 @@ msgstr ""
 msgid "Warranty page test"
 msgstr ""
 
-#: src/PostImport.php:890 src/PostImport.php:897
+#: src/PostImport.php:892 src/PostImport.php:899
 msgid "With the manufacturersimports plugin"
 msgstr "С плагином manufacturersimports"
 

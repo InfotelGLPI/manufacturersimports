@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-01 18:50+0000\n"
+"POT-Creation-Date: 2026-12-21 12:37+0000\n"
 "PO-Revision-Date: 2020-11-02 16:09+0000\n"
 "Last-Translator: Xavier CAILLAUD <thetsmr@gmail.com>, 2026\n"
 "Language-Team: French (France) (https://app.transifex.com/infotelGLPI/teams/"
@@ -79,7 +79,7 @@ msgstr "Clé API secrète"
 msgid "Connection failed/data download from manufacturer web site"
 msgstr "Echec de connexion/récupération de données au site du fabricant"
 
-#: src/PostImport.php:89 front/config.form.php:90
+#: front/config.form.php:90 src/PostImport.php:89
 msgid "Curl PHP package not installed"
 msgstr "Le module Curl pour PHP n'est pas installé"
 
@@ -108,11 +108,11 @@ msgstr "Matériels ayant eu un problème d'import"
 msgid "Import"
 msgstr "Import"
 
-#: src/Import.php:175 src/PostImport.php:361
+#: src/PostImport.php:361 src/Import.php:175
 msgid "Import OK"
 msgstr "Import OK"
 
-#: src/Import.php:178 src/PostImport.php:366
+#: src/PostImport.php:366 src/Import.php:178
 msgid "Import failed"
 msgstr "Import KO"
 
@@ -120,7 +120,7 @@ msgstr "Import KO"
 msgid "Import in progress"
 msgstr "Import en cours"
 
-#: src/PostImport.php:889 src/PostImport.php:896
+#: src/PostImport.php:891 src/PostImport.php:898
 msgid "Imported from"
 msgstr "Importé depuis"
 
@@ -134,7 +134,7 @@ msgstr "Importation des objets %1$d à %2$d"
 msgid "Importing from %s"
 msgstr "Importation depuis %s"
 
-#: src/PostImport.php:111 front/config.form.php:86
+#: front/config.form.php:86 src/PostImport.php:111
 msgid "Invalid or forbidden URL"
 msgstr "URL invalide ou interdite"
 
@@ -205,7 +205,7 @@ msgstr "Opération réussie"
 msgid "Please activate the plugin"
 msgstr "Merci d'activer le plugin"
 
-#: ⁨standard input⁩:87 ⁨standard input⁩:31 ⁨standard input⁩:53
+#: ⁨standard input⁩:53 ⁨standard input⁩:87 ⁨standard input⁩:31
 msgctxt "button"
 msgid "Post"
 msgstr "Envoyer"
@@ -249,8 +249,8 @@ msgstr "Serveur accessible (HTTP %d)"
 msgid "Supplier attached"
 msgstr "Fournisseur affecté"
 
-#: src/PreImport.php:65 src/Menu.php:52 src/Profile.php:126 setup.php:90
-#: front/massiveaction.php:44
+#: front/massiveaction.php:44 setup.php:90 src/Profile.php:126
+#: src/PreImport.php:65 src/Menu.php:52
 msgid "Suppliers import"
 msgid_plural "Suppliers imports"
 msgstr[0] "Import fabricants"
@@ -304,7 +304,7 @@ msgstr "Import des garanties (Dell, HP)"
 msgid "Warranty page test"
 msgstr "Test de page de garantie"
 
-#: src/PostImport.php:890 src/PostImport.php:897
+#: src/PostImport.php:892 src/PostImport.php:899
 msgid "With the manufacturersimports plugin"
 msgstr "Avec le plugin manufacturersimports"
 
