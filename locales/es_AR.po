@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: $soft\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 16:38+0000\n"
+"POT-Creation-Date: 2026-12-21 17:55+0000\n"
 "PO-Revision-Date: 2020-11-02 16:09+0000\n"
 "Last-Translator: Luis Angel Uriarte <luisuriarte@gmail.com>, 2020\n"
 "Language-Team: Spanish (Argentina) (https://www.transifex.com/infotelGLPI/"
@@ -39,7 +39,7 @@ msgstr ""
 msgid "Add a comment line"
 msgstr "Agregar linea de comentario"
 
-#: src/PreImport.php:609
+#: src/PreImport.php:619
 msgid "Already imported"
 msgstr "Ya se importó"
 
@@ -79,7 +79,7 @@ msgstr "Clave Cliente"
 msgid "Connection failed/data download from manufacturer web site"
 msgstr "Conexión fallida/dato bajado desde el sitio web del fabricante"
 
-#: src/PostImport.php:89 front/config.form.php:90
+#: front/config.form.php:90 src/PostImport.php:89
 msgid "Curl PHP package not installed"
 msgstr "No está instalado el paquete Curl PHP"
 
@@ -92,15 +92,19 @@ msgstr "Proveedor por defecto adjuntado"
 msgid "Device %d skipped (access denied)"
 msgstr ""
 
-#: src/PreImport.php:292
+#: src/PreImport.php:294
 msgid "Devices already imported"
 msgstr "Dispositivos ya importados"
 
-#: src/PreImport.php:291
+#: src/PreImport.php:296
+msgid "Devices imported without warranty start date"
+msgstr ""
+
+#: src/PreImport.php:293
 msgid "Devices not imported"
 msgstr "Dispositivo no importado"
 
-#: src/PreImport.php:293
+#: src/PreImport.php:295
 msgid "Devices with import error"
 msgstr ""
 
@@ -108,11 +112,11 @@ msgstr ""
 msgid "Import"
 msgstr ""
 
-#: src/PostImport.php:361 src/Import.php:175
+#: src/PostImport.php:365 src/Import.php:175
 msgid "Import OK"
 msgstr "Importación Lista"
 
-#: src/PostImport.php:366 src/Import.php:178
+#: src/PostImport.php:370 src/Import.php:178
 msgid "Import failed"
 msgstr "Importación fallida"
 
@@ -120,8 +124,12 @@ msgstr "Importación fallida"
 msgid "Import in progress"
 msgstr "Importación en progreso"
 
-#: src/PostImport.php:891 src/PostImport.php:898
+#: src/PostImport.php:895 src/PostImport.php:902
 msgid "Imported from"
+msgstr ""
+
+#: src/PreImport.php:601
+msgid "Imported without warranty start date: to import again"
 msgstr ""
 
 #: src/PostImport.php:333
@@ -134,7 +142,7 @@ msgstr ""
 msgid "Importing from %s"
 msgstr ""
 
-#: src/PostImport.php:111 front/config.form.php:86
+#: front/config.form.php:86 src/PostImport.php:111
 msgid "Invalid or forbidden URL"
 msgstr ""
 
@@ -148,7 +156,7 @@ msgstr[1] ""
 msgid "Manufacturer"
 msgstr ""
 
-#: src/PreImport.php:594 ⁨standard input⁩:37
+#: src/PreImport.php:597 ⁨standard input⁩:37
 msgid "Manufacturer information"
 msgstr "Información del fabricante"
 
@@ -156,7 +164,7 @@ msgstr "Información del fabricante"
 msgid "Manufacturer web address"
 msgstr "Dirección web del fabricante"
 
-#: src/PreImport.php:396
+#: src/PreImport.php:399
 msgid "Model Number"
 msgstr "Número de modelo"
 
@@ -172,7 +180,7 @@ msgstr ""
 msgid "New warranty affected by default (Replace if 0)"
 msgstr "Nueva garantía afectada por defecto (Si es 0 reemplazar)"
 
-#: src/PreImport.php:399 src/Config.php:516
+#: src/PreImport.php:402 src/Config.php:516
 msgid "New warranty attached"
 msgstr "Garantía nueva adjuntada"
 
@@ -192,7 +200,7 @@ msgstr "Fabricante no encontrado. Por favor configure al menos un fabricante"
 msgid "No selected element or badly defined operation"
 msgstr ""
 
-#: src/PreImport.php:598
+#: src/PreImport.php:608
 msgid "Not yet imported"
 msgstr "Todavía no importado"
 
@@ -204,7 +212,7 @@ msgstr ""
 msgid "Please activate the plugin"
 msgstr "Por favor activar el plugin"
 
-#: ⁨standard input⁩:53 ⁨standard input⁩:31 ⁨standard input⁩:87
+#: ⁨standard input⁩:53 ⁨standard input⁩:87 ⁨standard input⁩:31
 msgctxt "button"
 msgid "Post"
 msgstr ""
@@ -213,7 +221,7 @@ msgstr ""
 msgid "Preconfiguration"
 msgstr ""
 
-#: src/PreImport.php:601
+#: src/PreImport.php:611
 msgid "Problem during the importation"
 msgstr "Problema durante la importación"
 
@@ -244,12 +252,12 @@ msgstr ""
 msgid "Server reachable (HTTP %d)"
 msgstr ""
 
-#: src/PreImport.php:398
+#: src/PreImport.php:401
 msgid "Supplier attached"
 msgstr "Proveedor adjunto"
 
-#: src/PreImport.php:65 src/Profile.php:126 src/Menu.php:52 setup.php:90
-#: front/massiveaction.php:44
+#: front/massiveaction.php:44 setup.php:90 src/Profile.php:126
+#: src/PreImport.php:67 src/Menu.php:52
 msgid "Suppliers import"
 msgid_plural "Suppliers imports"
 msgstr[0] "Proveedor"
@@ -263,7 +271,7 @@ msgstr ""
 msgid "Test warranty page"
 msgstr ""
 
-#: src/PreImport.php:557
+#: src/PreImport.php:560
 msgid "The choosen supplier is not recursive"
 msgstr "El proveedor elegido no es recursivo"
 
@@ -271,7 +279,7 @@ msgstr "El proveedor elegido no es recursivo"
 msgid "Token URL is empty"
 msgstr ""
 
-#: src/PostImport.php:375
+#: src/PostImport.php:379
 #, php-format
 msgid "Total number of devices imported %s"
 msgstr "Número total de dispositivos importados %s"
@@ -302,7 +310,7 @@ msgstr ""
 msgid "Warranty page test"
 msgstr ""
 
-#: src/PostImport.php:892 src/PostImport.php:899
+#: src/PostImport.php:896 src/PostImport.php:903
 msgid "With the manufacturersimports plugin"
 msgstr "Con el plugin manufacturersimports"
 
