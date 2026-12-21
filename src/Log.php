@@ -32,6 +32,7 @@ namespace GlpiPlugin\Manufacturersimports;
 use CommonDBTM;
 use Document;
 use Document_Item;
+use Infocom;
 
 /**
  * Class Log
@@ -77,6 +78,20 @@ class Log extends CommonDBTM
         } else {
             return false;
         }
+    }
+
+    /**
+     * The device was imported, but its infocom has no warranty start date (or there is no
+     * infocom): the end of its warranty is unknown, it may be imported again.
+     */
+    public function canBeImportedAgain(string $itemtype, int $items_id): bool
+    {
+        if (!$this->getFromDBbyDevice($items_id, $itemtype) || (int) $this->fields['import_status'] !== 1) {
+            return false;
+        }
+        $infocom = new Infocom();
+
+        return !$infocom->getFromDBforDevice($itemtype, $items_id) || empty($infocom->fields['warranty_date']);
     }
 
     /**

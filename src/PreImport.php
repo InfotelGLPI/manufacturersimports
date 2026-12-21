@@ -53,6 +53,8 @@ class PreImport extends CommonDBTM
     public const IMPORTED     = 2;
     public const NOT_IMPORTED = 1;
     public const IMPORT_ERROR = 3;
+    // Imported, but the infocom has no warranty start date: the warranty end is unknown
+    public const IMPORTED_WITHOUT_WARRANTY_DATE = 4;
 
     /**
      * Return the localized name of the current Type
@@ -291,6 +293,7 @@ class PreImport extends CommonDBTM
             self::NOT_IMPORTED => __('Devices not imported', 'manufacturersimports'),
             self::IMPORTED     => __('Devices already imported', 'manufacturersimports'),
             self::IMPORT_ERROR => __('Devices with import error', 'manufacturersimports'),
+            self::IMPORTED_WITHOUT_WARRANTY_DATE => __('Devices imported without warranty start date', 'manufacturersimports'),
         ];
 
         TemplateRenderer::getInstance()->display('@manufacturersimports/search_form.html.twig', [
@@ -455,7 +458,7 @@ class PreImport extends CommonDBTM
             'itemtype'         => $p['itemtype'],
             'manufacturers_id' => (int) $p['manufacturers_id'],
             'imported'         => (int) $p['imported'],
-            'can_import'       => (int) $p['imported'] === self::NOT_IMPORTED,
+            'can_import'       => in_array((int) $p['imported'], [self::NOT_IMPORTED, self::IMPORTED_WITHOUT_WARRANTY_DATE], true),
             'empty_value'      => Dropdown::EMPTY_VALUE,
             'list_limit'       => $LIST_LIMIT,
             'max_input_vars'   => Toolbox::get_max_input_vars(),
@@ -593,7 +596,14 @@ class PreImport extends CommonDBTM
         $entry['link'] = "<a href='" . htmlescape($url) . "' target='_blank'>"
                          . __('Manufacturer information', 'manufacturersimports') . '</a>';
 
-        if ($imported !== self::IMPORTED) {
+        if ($imported === self::IMPORTED_WITHOUT_WARRANTY_DATE) {
+            $entry['status'] = "<span class='plugin_manufacturersimports_import_KO'>"
+                               . __('Imported without warranty start date: to import again', 'manufacturersimports');
+            if (!empty($line['date_import'])) {
+                $entry['status'] .= ' (' . Html::convdate($line['date_import']) . ')';
+            }
+            $entry['status'] .= '</span>';
+        } elseif ($imported !== self::IMPORTED) {
             if (($line['import_status'] ?? 0) != 2) {
                 $entry['status'] = __('Not yet imported', 'manufacturersimports');
             } else {
@@ -670,6 +680,13 @@ class PreImport extends CommonDBTM
             }
         } elseif ($p['imported'] == self::IMPORT_ERROR) {
             $where[] = ['glpi_plugin_manufacturersimports_logs.import_status' => 2];
+        } elseif ($p['imported'] == self::IMPORTED_WITHOUT_WARRANTY_DATE) {
+            // Imported, but no warranty start date (or no infocom): to import again
+            $where[] = ['glpi_plugin_manufacturersimports_logs.import_status' => 1];
+            $where[] = ['OR' => [
+                ['glpi_infocoms.id' => null],
+                ['glpi_infocoms.warranty_date' => null],
+            ]];
         }
 
         if (!$isCron) {
@@ -726,6 +743,13 @@ class PreImport extends CommonDBTM
                         'glpi_plugin_manufacturersimports_logs' => 'items_id',
                         $itemtable                              => 'id',
                         ['AND' => ['glpi_plugin_manufacturersimports_logs.itemtype' => $p['itemtype']]],
+                    ],
+                ],
+                'glpi_infocoms' => [
+                    'ON' => [
+                        'glpi_infocoms' => 'items_id',
+                        $itemtable      => 'id',
+                        ['AND' => ['glpi_infocoms.itemtype' => $p['itemtype']]],
                     ],
                 ],
             ],

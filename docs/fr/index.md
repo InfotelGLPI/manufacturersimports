@@ -194,6 +194,7 @@ Accès : **Outils › Suppliers imports**
    - **Appareils non importés** : matériels dont la garantie n'a jamais été importée
    - **Appareils déjà importés** : matériels dont la garantie a été importée avec succès
    - **Appareils avec erreur d'import** : matériels dont l'import a échoué
+   - **Appareils importés sans date de début de garantie** : matériels importés dont les informations financières n'ont pas de date de début de garantie (ou pas d'informations financières) ; leur fin de garantie est inconnue. Ils peuvent être **importés à nouveau** directement : l'import précédent est effacé, puis refait.
 4. Cliquer sur **Rechercher**.
 5. La liste affiche les matériels correspondants avec : nom, entité (mode multi-entités), numéro de série, numéro de modèle (PN), infocoms actuels, fournisseur, durée de garantie, lien vers le site fabricant, statut.
 6. Cocher les matériels à importer et utiliser l'**action de masse** :
