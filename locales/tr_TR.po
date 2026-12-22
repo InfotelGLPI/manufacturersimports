@@ -2,27 +2,32 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-# 
+#
 # Translators:
 # Xavier CAILLAUD <thetsmr@gmail.com>, 2020
 # Kaya Zeren <kayazeren@gmail.com>, 2026
-# 
+#
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 17:55+0000\n"
+"POT-Creation-Date: 2026-12-22 09:02+0000\n"
 "PO-Revision-Date: 2020-11-02 16:09+0000\n"
 "Last-Translator: Kaya Zeren <kayazeren@gmail.com>, 2026\n"
-"Language-Team: Turkish (Turkey) (https://app.transifex.com/infotelGLPI/teams/12364/tr_TR/)\n"
+"Language-Team: Turkish (Turkey) (https://app.transifex.com/infotelGLPI/teams/"
+"12364/tr_TR/)\n"
+"Language: tr_TR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: tr_TR\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: src/Config.php:610
+#: src/Config.php:483
+msgid "A configuration already exists for this manufacturer in this entity"
+msgstr ""
+
+#: src/Config.php:657
 msgid "API connection test"
 msgstr "API bağlantı sınaması"
 
@@ -34,7 +39,7 @@ msgstr "Erişim kodu API adresi"
 msgid "Actions"
 msgstr "İşlemler"
 
-#: src/Config.php:542 ⁨standard input⁩:165
+#: src/Config.php:587 ⁨standard input⁩:180
 msgid "Add a comment line"
 msgstr "Açıklama satırı ekle"
 
@@ -46,7 +51,7 @@ msgstr "Zaten içe aktarılmış"
 msgid "Authentication successful (token received)"
 msgstr "Kimlik doğrulandı (kod alındı)"
 
-#: src/Config.php:525 ⁨standard input⁩:133
+#: src/Config.php:570 ⁨standard input⁩:148
 msgid "Auto add of document"
 msgstr "Otomatik belge ekleme"
 
@@ -54,7 +59,7 @@ msgstr "Otomatik belge ekleme"
 msgid "Automatic"
 msgstr "Otomatik"
 
-#: ⁨standard input⁩:42 ⁨standard input⁩:177
+#: ⁨standard input⁩:42 ⁨standard input⁩:192
 msgid "Back"
 msgstr "Geri"
 
@@ -66,11 +71,11 @@ msgstr "Tümünü seç"
 msgid "Choose inventory type and manufacturer"
 msgstr "Envanter türü ve üreticiyi seçin"
 
-#: ⁨standard input⁩:113 ⁨standard input⁩:126
+#: ⁨standard input⁩:128 ⁨standard input⁩:141
 msgid "Client id"
 msgstr "Müşteri kimliği"
 
-#: ⁨standard input⁩:119
+#: ⁨standard input⁩:134
 msgid "Client secret"
 msgstr "Müşteri parolası"
 
@@ -82,7 +87,7 @@ msgstr "Bağlantı kesildi / üreticinin sitesinden veri indirilemedi"
 msgid "Curl PHP package not installed"
 msgstr "Curl PHP paketi kurulmamış"
 
-#: src/Config.php:508 ⁨standard input⁩:93
+#: src/Config.php:553 ⁨standard input⁩:93
 msgid "Default supplier attached"
 msgstr "Atanmış varsayılan sağlayıcı "
 
@@ -160,7 +165,7 @@ msgstr "Üretici"
 msgid "Manufacturer information"
 msgstr "Üretici bilgileri"
 
-#: src/Config.php:499 ⁨standard input⁩:71
+#: src/Config.php:544 ⁨standard input⁩:71
 msgid "Manufacturer web address"
 msgstr "Üretici sitesi adresi"
 
@@ -180,7 +185,7 @@ msgstr "Ad"
 msgid "New warranty affected by default (Replace if 0)"
 msgstr "Varsayılan olarak yeni garanti kullanılsın (0 ise değiştirin)"
 
-#: src/PreImport.php:402 src/Config.php:516
+#: src/PreImport.php:402 src/Config.php:561
 msgid "New warranty attached"
 msgstr "Yeni garanti eklendi"
 
@@ -230,7 +235,7 @@ msgstr "İçe aktarma sırasında sorun çıktı"
 msgid "Reset the import"
 msgstr "İçe aktarmayı sıfırla"
 
-#: src/Config.php:1006 ⁨standard input⁩:35 ⁨standard input⁩:37
+#: src/Config.php:1081 ⁨standard input⁩:35 ⁨standard input⁩:37
 msgctxt "button"
 msgid "Retrieve warranty from manufacturer"
 msgstr "Üreticiden garanti bilgilerini al"
@@ -240,7 +245,7 @@ msgctxt "button"
 msgid "Save"
 msgstr "Kaydet"
 
-#: ⁨standard input⁩:139
+#: ⁨standard input⁩:154
 msgid "Section for document records"
 msgstr "Belge kayıtları bölümü"
 
@@ -264,17 +269,47 @@ msgid_plural "Suppliers imports"
 msgstr[0] "Sağlayıcı içe aktarma"
 msgstr[1] "Sağlayıcıları içe aktarma"
 
-#: src/Config.php:606
+#: src/Config.php:653
 msgid "Test connection"
 msgstr "Bağlantıyı sına"
 
-#: src/Config.php:607
+#: src/Config.php:654
 msgid "Test warranty page"
 msgstr "Garanti sayfasını sına"
+
+#: src/Manufacturers/Dell.php:125
+msgid ""
+"The Dell warranty API needs a client id and a client secret. They are issued "
+"on the Dell TechDirect portal, from the TechDirect account of your company: "
+"ask your manager, or the person in charge of this account, to request access "
+"to the warranty API (the approval by Dell can take a few days). Without "
+"them, the import fails with an authentication error."
+msgstr ""
+
+#: src/Manufacturers/HP.php:72
+msgid ""
+"The HP warranty API needs an API key (client id) and a secret. They are "
+"issued on the HP Developer portal to an HP business or partner account: ask "
+"your manager, or your HP account manager, for access to the Warranty API. "
+"Without them, the import fails with an authentication error."
+msgstr ""
+
+#: src/Manufacturers/Lenovo.php:109
+msgid ""
+"The Lenovo warranty API needs a client id (no secret). Lenovo only issues it "
+"on request: ask your manager, or your Lenovo sales representative, to "
+"request a Warranty API ClientID for your company. Without it, the import "
+"fails with an authentication error."
+msgstr ""
 
 #: src/PreImport.php:560
 msgid "The choosen supplier is not recursive"
 msgstr "Seçilmiş sağlayıcı yinelenen türde değil"
+
+#: src/Config.php:467
+msgid ""
+"The manufacturer is mandatory: the devices are matched by their manufacturer"
+msgstr ""
 
 #: front/config.form.php:81
 msgid "Token URL is empty"
@@ -294,6 +329,10 @@ msgstr "İçe aktarılacak toplam aygıt sayısı %s"
 msgid "Uncheck all"
 msgstr "Tümünü bırak"
 
+#: src/Config.php:714
+msgid "Unknown manufacturer: choose a preconfiguration first"
+msgstr ""
+
 #: ⁨standard input⁩:43
 msgctxt "button"
 msgid "Update"
@@ -307,7 +346,7 @@ msgstr "Garanti API adresi"
 msgid "Warranty import (Dell, HP)"
 msgstr "Garanti içe aktarma (Dell, HP)"
 
-#: src/Config.php:611
+#: src/Config.php:658
 msgid "Warranty page test"
 msgstr "Garanti sayfası sınaması"
 

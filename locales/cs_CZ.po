@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: $soft $version\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 17:55+0000\n"
+"POT-Creation-Date: 2026-12-22 09:02+0000\n"
 "PO-Revision-Date: 2020-11-02 16:09+0000\n"
 "Last-Translator: Xavier CAILLAUD <thetsmr@gmail.com>, 2020\n"
 "Language-Team: Czech (Czech Republic) (https://www.transifex.com/infotelGLPI/"
@@ -23,7 +23,11 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n >= 2 && n "
 "<= 4 && n % 1 == 0) ? 1: (n % 1 != 0 ) ? 2 : 3;\n"
 
-#: src/Config.php:610
+#: src/Config.php:483
+msgid "A configuration already exists for this manufacturer in this entity"
+msgstr ""
+
+#: src/Config.php:657
 msgid "API connection test"
 msgstr ""
 
@@ -35,7 +39,7 @@ msgstr "Adresa tokenu pro přístup k aplikačnímu programovému rozhraní (API
 msgid "Actions"
 msgstr ""
 
-#: src/Config.php:542 ⁨standard input⁩:165
+#: src/Config.php:587 ⁨standard input⁩:180
 msgid "Add a comment line"
 msgstr "Přidat řádek s komentářem"
 
@@ -47,7 +51,7 @@ msgstr "Už naimportováno"
 msgid "Authentication successful (token received)"
 msgstr ""
 
-#: src/Config.php:525 ⁨standard input⁩:133
+#: src/Config.php:570 ⁨standard input⁩:148
 msgid "Auto add of document"
 msgstr "Automaticky přidat dokument"
 
@@ -55,7 +59,7 @@ msgstr "Automaticky přidat dokument"
 msgid "Automatic"
 msgstr ""
 
-#: ⁨standard input⁩:42 ⁨standard input⁩:177
+#: ⁨standard input⁩:42 ⁨standard input⁩:192
 msgid "Back"
 msgstr ""
 
@@ -67,11 +71,11 @@ msgstr ""
 msgid "Choose inventory type and manufacturer"
 msgstr "Vyberte typ inventáře a výrobce"
 
-#: ⁨standard input⁩:113 ⁨standard input⁩:126
+#: ⁨standard input⁩:128 ⁨standard input⁩:141
 msgid "Client id"
 msgstr "Identifikátor klienta"
 
-#: ⁨standard input⁩:119
+#: ⁨standard input⁩:134
 msgid "Client secret"
 msgstr "Heslo klienta"
 
@@ -84,7 +88,7 @@ msgstr ""
 msgid "Curl PHP package not installed"
 msgstr "Není nainstalován balíček PHP Curl"
 
-#: src/Config.php:508 ⁨standard input⁩:93
+#: src/Config.php:553 ⁨standard input⁩:93
 msgid "Default supplier attached"
 msgstr "Výchozí dodavatel připojen"
 
@@ -163,7 +167,7 @@ msgstr ""
 msgid "Manufacturer information"
 msgstr "Informace výrobce"
 
-#: src/Config.php:499 ⁨standard input⁩:71
+#: src/Config.php:544 ⁨standard input⁩:71
 msgid "Manufacturer web address"
 msgstr "Webová adresa výrobce"
 
@@ -183,7 +187,7 @@ msgstr ""
 msgid "New warranty affected by default (Replace if 0)"
 msgstr "Nová záruka přiřazena ve výchozím nastavení (nahradit pokud 0)"
 
-#: src/PreImport.php:402 src/Config.php:516
+#: src/PreImport.php:402 src/Config.php:561
 msgid "New warranty attached"
 msgstr "Nová záruka připojena"
 
@@ -232,7 +236,7 @@ msgstr "Problém při importu"
 msgid "Reset the import"
 msgstr "Spustit import znovu"
 
-#: src/Config.php:1006 ⁨standard input⁩:35 ⁨standard input⁩:37
+#: src/Config.php:1081 ⁨standard input⁩:35 ⁨standard input⁩:37
 msgctxt "button"
 msgid "Retrieve warranty from manufacturer"
 msgstr ""
@@ -242,7 +246,7 @@ msgctxt "button"
 msgid "Save"
 msgstr ""
 
-#: ⁨standard input⁩:139
+#: ⁨standard input⁩:154
 msgid "Section for document records"
 msgstr "Sekce pro ukládání dokumentů"
 
@@ -268,17 +272,47 @@ msgstr[1] "Importy od dodavatelů"
 msgstr[2] "Importů od dodavatelů"
 msgstr[3] "Importy od dodavatelů"
 
-#: src/Config.php:606
+#: src/Config.php:653
 msgid "Test connection"
 msgstr ""
 
-#: src/Config.php:607
+#: src/Config.php:654
 msgid "Test warranty page"
+msgstr ""
+
+#: src/Manufacturers/Dell.php:125
+msgid ""
+"The Dell warranty API needs a client id and a client secret. They are issued "
+"on the Dell TechDirect portal, from the TechDirect account of your company: "
+"ask your manager, or the person in charge of this account, to request access "
+"to the warranty API (the approval by Dell can take a few days). Without "
+"them, the import fails with an authentication error."
+msgstr ""
+
+#: src/Manufacturers/HP.php:72
+msgid ""
+"The HP warranty API needs an API key (client id) and a secret. They are "
+"issued on the HP Developer portal to an HP business or partner account: ask "
+"your manager, or your HP account manager, for access to the Warranty API. "
+"Without them, the import fails with an authentication error."
+msgstr ""
+
+#: src/Manufacturers/Lenovo.php:109
+msgid ""
+"The Lenovo warranty API needs a client id (no secret). Lenovo only issues it "
+"on request: ask your manager, or your Lenovo sales representative, to "
+"request a Warranty API ClientID for your company. Without it, the import "
+"fails with an authentication error."
 msgstr ""
 
 #: src/PreImport.php:560
 msgid "The choosen supplier is not recursive"
 msgstr "Výběr dodavatele není rekurzivní"
+
+#: src/Config.php:467
+msgid ""
+"The manufacturer is mandatory: the devices are matched by their manufacturer"
+msgstr ""
 
 #: front/config.form.php:81
 msgid "Token URL is empty"
@@ -298,6 +332,10 @@ msgstr "Celkový počet zařízení k importu %s"
 msgid "Uncheck all"
 msgstr ""
 
+#: src/Config.php:714
+msgid "Unknown manufacturer: choose a preconfiguration first"
+msgstr ""
+
 #: ⁨standard input⁩:43
 msgctxt "button"
 msgid "Update"
@@ -313,7 +351,7 @@ msgstr ""
 msgid "Warranty import (Dell, HP)"
 msgstr ""
 
-#: src/Config.php:611
+#: src/Config.php:658
 msgid "Warranty page test"
 msgstr ""
 

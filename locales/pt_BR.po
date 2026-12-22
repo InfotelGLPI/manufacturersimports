@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: $soft\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 17:55+0000\n"
+"POT-Creation-Date: 2026-12-22 09:02+0000\n"
 "PO-Revision-Date: 2020-11-02 16:09+0000\n"
 "Last-Translator: Matheus Rafael, 2023\n"
 "Language-Team: Portuguese (Brazil) (https://app.transifex.com/infotelGLPI/"
@@ -24,7 +24,11 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % "
 "1000000 == 0 ? 1 : 2;\n"
 
-#: src/Config.php:610
+#: src/Config.php:483
+msgid "A configuration already exists for this manufacturer in this entity"
+msgstr ""
+
+#: src/Config.php:657
 msgid "API connection test"
 msgstr ""
 
@@ -36,7 +40,7 @@ msgstr "Endereço da API do token de acesso"
 msgid "Actions"
 msgstr ""
 
-#: src/Config.php:542 ⁨standard input⁩:165
+#: src/Config.php:587 ⁨standard input⁩:180
 msgid "Add a comment line"
 msgstr "Adicionar uma linha de comentário"
 
@@ -48,7 +52,7 @@ msgstr "Já importado"
 msgid "Authentication successful (token received)"
 msgstr ""
 
-#: src/Config.php:525 ⁨standard input⁩:133
+#: src/Config.php:570 ⁨standard input⁩:148
 msgid "Auto add of document"
 msgstr "Adição automática de documento"
 
@@ -56,7 +60,7 @@ msgstr "Adição automática de documento"
 msgid "Automatic"
 msgstr ""
 
-#: ⁨standard input⁩:42 ⁨standard input⁩:177
+#: ⁨standard input⁩:42 ⁨standard input⁩:192
 msgid "Back"
 msgstr ""
 
@@ -68,11 +72,11 @@ msgstr ""
 msgid "Choose inventory type and manufacturer"
 msgstr "Escolha tipo e fabricante do inventário"
 
-#: ⁨standard input⁩:113 ⁨standard input⁩:126
+#: ⁨standard input⁩:128 ⁨standard input⁩:141
 msgid "Client id"
 msgstr "ID do Cliente"
 
-#: ⁨standard input⁩:119
+#: ⁨standard input⁩:134
 msgid "Client secret"
 msgstr "Secret do Cliente"
 
@@ -84,7 +88,7 @@ msgstr "Falha de conexão/download de dados do site do fabricante"
 msgid "Curl PHP package not installed"
 msgstr "Pacote Curl PHP não está instalado"
 
-#: src/Config.php:508 ⁨standard input⁩:93
+#: src/Config.php:553 ⁨standard input⁩:93
 msgid "Default supplier attached"
 msgstr "Fornecedor padrão anexado"
 
@@ -162,7 +166,7 @@ msgstr ""
 msgid "Manufacturer information"
 msgstr "Informações do fabricante"
 
-#: src/Config.php:499 ⁨standard input⁩:71
+#: src/Config.php:544 ⁨standard input⁩:71
 msgid "Manufacturer web address"
 msgstr "Endereço web do fabricante"
 
@@ -182,7 +186,7 @@ msgstr ""
 msgid "New warranty affected by default (Replace if 0)"
 msgstr "Nova garantia afetada por padrão (substituir se 0)"
 
-#: src/PreImport.php:402 src/Config.php:516
+#: src/PreImport.php:402 src/Config.php:561
 msgid "New warranty attached"
 msgstr "Nova garantia anexada"
 
@@ -232,7 +236,7 @@ msgstr "Problema enquanto na importação"
 msgid "Reset the import"
 msgstr "Reiniciar a importação"
 
-#: src/Config.php:1006 ⁨standard input⁩:35 ⁨standard input⁩:37
+#: src/Config.php:1081 ⁨standard input⁩:35 ⁨standard input⁩:37
 msgctxt "button"
 msgid "Retrieve warranty from manufacturer"
 msgstr "Recupere a garantia do fabricante"
@@ -242,7 +246,7 @@ msgctxt "button"
 msgid "Save"
 msgstr ""
 
-#: ⁨standard input⁩:139
+#: ⁨standard input⁩:154
 msgid "Section for document records"
 msgstr "Seção para armazenamento de documentos"
 
@@ -267,17 +271,47 @@ msgstr[0] "Importação de fornecedor"
 msgstr[1] "Importação de fornecedores"
 msgstr[2] "Importação de fornecedores"
 
-#: src/Config.php:606
+#: src/Config.php:653
 msgid "Test connection"
 msgstr ""
 
-#: src/Config.php:607
+#: src/Config.php:654
 msgid "Test warranty page"
+msgstr ""
+
+#: src/Manufacturers/Dell.php:125
+msgid ""
+"The Dell warranty API needs a client id and a client secret. They are issued "
+"on the Dell TechDirect portal, from the TechDirect account of your company: "
+"ask your manager, or the person in charge of this account, to request access "
+"to the warranty API (the approval by Dell can take a few days). Without "
+"them, the import fails with an authentication error."
+msgstr ""
+
+#: src/Manufacturers/HP.php:72
+msgid ""
+"The HP warranty API needs an API key (client id) and a secret. They are "
+"issued on the HP Developer portal to an HP business or partner account: ask "
+"your manager, or your HP account manager, for access to the Warranty API. "
+"Without them, the import fails with an authentication error."
+msgstr ""
+
+#: src/Manufacturers/Lenovo.php:109
+msgid ""
+"The Lenovo warranty API needs a client id (no secret). Lenovo only issues it "
+"on request: ask your manager, or your Lenovo sales representative, to "
+"request a Warranty API ClientID for your company. Without it, the import "
+"fails with an authentication error."
 msgstr ""
 
 #: src/PreImport.php:560
 msgid "The choosen supplier is not recursive"
 msgstr "O fornecedor escolhido não é recursivo"
+
+#: src/Config.php:467
+msgid ""
+"The manufacturer is mandatory: the devices are matched by their manufacturer"
+msgstr ""
 
 #: front/config.form.php:81
 msgid "Token URL is empty"
@@ -297,6 +331,10 @@ msgstr "Número total de dispositivos para importar %s"
 msgid "Uncheck all"
 msgstr ""
 
+#: src/Config.php:714
+msgid "Unknown manufacturer: choose a preconfiguration first"
+msgstr ""
+
 #: ⁨standard input⁩:43
 msgctxt "button"
 msgid "Update"
@@ -310,7 +348,7 @@ msgstr "Endereço da API de garantia"
 msgid "Warranty import (Dell, HP)"
 msgstr "Importação de garantia (Dell, HP)"
 
-#: src/Config.php:611
+#: src/Config.php:658
 msgid "Warranty page test"
 msgstr ""
 
