@@ -101,6 +101,16 @@ class Lenovo extends Manufacturer
     }
 
     /**
+     * @see Manufacturer::getConfigHelp()
+     */
+    public function getConfigHelp(): array
+    {
+        return [
+            'text' => __('The Lenovo warranty API needs a client id (no secret). Lenovo only issues it on request: ask your manager, or your Lenovo sales representative, to request a Warranty API ClientID for your company. Without it, the import fails with an authentication error.', 'manufacturersimports'),
+        ];
+    }
+
+    /**
      * Normalise the supplier answer: JSON of the Warranty API (v2.5), or the
      * former pcsupport HTML page (window.ds_warranties) as a fallback.
      *
