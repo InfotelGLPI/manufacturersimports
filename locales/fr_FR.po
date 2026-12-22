@@ -2,26 +2,24 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
+# 
 # Translators:
 # Xavier CAILLAUD <thetsmr@gmail.com>, 2026
-#
+# 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 16:38+0000\n"
+"POT-Creation-Date: 2026-12-21 17:55+0000\n"
 "PO-Revision-Date: 2020-11-02 16:09+0000\n"
 "Last-Translator: Xavier CAILLAUD <thetsmr@gmail.com>, 2026\n"
-"Language-Team: French (France) (https://app.transifex.com/infotelGLPI/teams/"
-"12364/fr_FR/)\n"
-"Language: fr_FR\n"
+"Language-Team: French (France) (https://app.transifex.com/infotelGLPI/teams/12364/fr_FR/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % "
-"1000000 == 0 ? 1 : 2;\n"
+"Language: fr_FR\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
 
 #: src/Config.php:610
 msgid "API connection test"
@@ -39,7 +37,7 @@ msgstr "Actions"
 msgid "Add a comment line"
 msgstr "Ajout d'une ligne dans les commentaires"
 
-#: src/PreImport.php:609
+#: src/PreImport.php:619
 msgid "Already imported"
 msgstr "Déjà importé"
 
@@ -79,7 +77,7 @@ msgstr "Clé API secrète"
 msgid "Connection failed/data download from manufacturer web site"
 msgstr "Echec de connexion/récupération de données au site du fabricant"
 
-#: src/PostImport.php:89 front/config.form.php:90
+#: front/config.form.php:90 src/PostImport.php:89
 msgid "Curl PHP package not installed"
 msgstr "Le module Curl pour PHP n'est pas installé"
 
@@ -92,15 +90,19 @@ msgstr "Fournisseur affecté par défaut"
 msgid "Device %d skipped (access denied)"
 msgstr "Objet%d ignoré (accès refusé)"
 
-#: src/PreImport.php:292
+#: src/PreImport.php:294
 msgid "Devices already imported"
 msgstr "Matériels déjà importés"
 
-#: src/PreImport.php:291
+#: src/PreImport.php:296
+msgid "Devices imported without warranty start date"
+msgstr "Matériels importés sans date de début de garantie"
+
+#: src/PreImport.php:293
 msgid "Devices not imported"
 msgstr "Matériels non importés"
 
-#: src/PreImport.php:293
+#: src/PreImport.php:295
 msgid "Devices with import error"
 msgstr "Matériels ayant eu un problème d'import"
 
@@ -108,11 +110,11 @@ msgstr "Matériels ayant eu un problème d'import"
 msgid "Import"
 msgstr "Import"
 
-#: src/PostImport.php:361 src/Import.php:175
+#: src/PostImport.php:365 src/Import.php:175
 msgid "Import OK"
 msgstr "Import OK"
 
-#: src/PostImport.php:366 src/Import.php:178
+#: src/PostImport.php:370 src/Import.php:178
 msgid "Import failed"
 msgstr "Import KO"
 
@@ -120,9 +122,13 @@ msgstr "Import KO"
 msgid "Import in progress"
 msgstr "Import en cours"
 
-#: src/PostImport.php:891 src/PostImport.php:898
+#: src/PostImport.php:895 src/PostImport.php:902
 msgid "Imported from"
 msgstr "Importé depuis"
+
+#: src/PreImport.php:601
+msgid "Imported without warranty start date: to import again"
+msgstr "Importé sans date de début de garantie : pour importer à nouveau"
 
 #: src/PostImport.php:333
 #, php-format
@@ -134,7 +140,7 @@ msgstr "Importation des objets %1$d à %2$d"
 msgid "Importing from %s"
 msgstr "Importation depuis %s"
 
-#: src/PostImport.php:111 front/config.form.php:86
+#: front/config.form.php:86 src/PostImport.php:111
 msgid "Invalid or forbidden URL"
 msgstr "URL invalide ou interdite"
 
@@ -149,7 +155,7 @@ msgstr[2] "Liens"
 msgid "Manufacturer"
 msgstr "Fabricant"
 
-#: src/PreImport.php:594 ⁨standard input⁩:37
+#: src/PreImport.php:597 ⁨standard input⁩:37
 msgid "Manufacturer information"
 msgstr "Informations fabricant"
 
@@ -157,7 +163,7 @@ msgstr "Informations fabricant"
 msgid "Manufacturer web address"
 msgstr "Url du fabricant"
 
-#: src/PreImport.php:396
+#: src/PreImport.php:399
 msgid "Model Number"
 msgstr "Numéro de modèle"
 
@@ -173,7 +179,7 @@ msgstr "Nom"
 msgid "New warranty affected by default (Replace if 0)"
 msgstr "Nouvelle garantie affectée par défaut (remplacée si différent de 0)"
 
-#: src/PreImport.php:399 src/Config.php:516
+#: src/PreImport.php:402 src/Config.php:516
 msgid "New warranty attached"
 msgstr "Nouvelle garantie affectée"
 
@@ -193,7 +199,7 @@ msgstr "Aucun fabricant utilisable. Merci de configurer au moins un fabricant"
 msgid "No selected element or badly defined operation"
 msgstr "Aucun élément sélectionné ou opération mal définie"
 
-#: src/PreImport.php:598
+#: src/PreImport.php:608
 msgid "Not yet imported"
 msgstr "Pas encore importé"
 
@@ -205,7 +211,7 @@ msgstr "Opération réussie"
 msgid "Please activate the plugin"
 msgstr "Merci d'activer le plugin"
 
-#: ⁨standard input⁩:53 ⁨standard input⁩:31 ⁨standard input⁩:87
+#: ⁨standard input⁩:53 ⁨standard input⁩:87 ⁨standard input⁩:31
 msgctxt "button"
 msgid "Post"
 msgstr "Envoyer"
@@ -214,7 +220,7 @@ msgstr "Envoyer"
 msgid "Preconfiguration"
 msgstr "Préconfiguration"
 
-#: src/PreImport.php:601
+#: src/PreImport.php:611
 msgid "Problem during the importation"
 msgstr "Problème lors de l'importation"
 
@@ -245,12 +251,12 @@ msgstr "Sélection trop importante, actions de masse désactivées."
 msgid "Server reachable (HTTP %d)"
 msgstr "Serveur accessible (HTTP %d)"
 
-#: src/PreImport.php:398
+#: src/PreImport.php:401
 msgid "Supplier attached"
 msgstr "Fournisseur affecté"
 
-#: src/PreImport.php:65 src/Profile.php:126 src/Menu.php:52 setup.php:90
-#: front/massiveaction.php:44
+#: front/massiveaction.php:44 setup.php:90 src/Profile.php:126
+#: src/PreImport.php:67 src/Menu.php:52
 msgid "Suppliers import"
 msgid_plural "Suppliers imports"
 msgstr[0] "Import fabricants"
@@ -265,7 +271,7 @@ msgstr "Test de connexion"
 msgid "Test warranty page"
 msgstr "Test de la page de garantie"
 
-#: src/PreImport.php:557
+#: src/PreImport.php:560
 msgid "The choosen supplier is not recursive"
 msgstr "Le fournisseur choisi n'est pas récursif"
 
@@ -273,7 +279,7 @@ msgstr "Le fournisseur choisi n'est pas récursif"
 msgid "Token URL is empty"
 msgstr "l'URL du Token est vide"
 
-#: src/PostImport.php:375
+#: src/PostImport.php:379
 #, php-format
 msgid "Total number of devices imported %s"
 msgstr "Nombre total de matériel importés %s"
@@ -304,7 +310,7 @@ msgstr "Import des garanties (Dell, HP)"
 msgid "Warranty page test"
 msgstr "Test de page de garantie"
 
-#: src/PostImport.php:892 src/PostImport.php:899
+#: src/PostImport.php:896 src/PostImport.php:903
 msgid "With the manufacturersimports plugin"
 msgstr "Avec le plugin manufacturersimports"
 
@@ -312,5 +318,5 @@ msgstr "Avec le plugin manufacturersimports"
 msgid ""
 "You did not import the warranty for this item. Do you want to get it back?"
 msgstr ""
-"Vous n'avez pas importé la garantie pour cet objet. Voulez-vous la "
-"récupérer ?"
+"Vous n'avez pas importé la garantie pour cet objet. Voulez-vous la récupérer"
+" ?"

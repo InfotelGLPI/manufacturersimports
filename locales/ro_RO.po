@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GLPI Project - manufacturersimports plugin\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 16:38+0000\n"
+"POT-Creation-Date: 2026-12-21 17:55+0000\n"
 "PO-Revision-Date: 2020-01-17 15:32+0000\n"
 "Last-Translator: Kevin HAINRY <kevin.hainry@infotel.com>\n"
 "Language-Team: Romanian (Romania) (http://www.transifex.com/infotelGLPI/"
@@ -37,7 +37,7 @@ msgstr ""
 msgid "Add a comment line"
 msgstr "Adaugă o linie de comentariu"
 
-#: src/PreImport.php:609
+#: src/PreImport.php:619
 msgid "Already imported"
 msgstr "Deja importate"
 
@@ -77,7 +77,7 @@ msgstr ""
 msgid "Connection failed/data download from manufacturer web site"
 msgstr "Eşec la conexiunea / download - ul datelor de pe situl producătorului"
 
-#: src/PostImport.php:89 front/config.form.php:90
+#: front/config.form.php:90 src/PostImport.php:89
 msgid "Curl PHP package not installed"
 msgstr "Modulul Curl pentru PHP nu este instalat"
 
@@ -90,15 +90,19 @@ msgstr "Furnizor ataşat predefinit"
 msgid "Device %d skipped (access denied)"
 msgstr ""
 
-#: src/PreImport.php:292
+#: src/PreImport.php:294
 msgid "Devices already imported"
 msgstr "Device - uri deja importate"
 
-#: src/PreImport.php:291
+#: src/PreImport.php:296
+msgid "Devices imported without warranty start date"
+msgstr ""
+
+#: src/PreImport.php:293
 msgid "Devices not imported"
 msgstr "Device - uri neimportate"
 
-#: src/PreImport.php:293
+#: src/PreImport.php:295
 msgid "Devices with import error"
 msgstr ""
 
@@ -106,11 +110,11 @@ msgstr ""
 msgid "Import"
 msgstr ""
 
-#: src/PostImport.php:361 src/Import.php:175
+#: src/PostImport.php:365 src/Import.php:175
 msgid "Import OK"
 msgstr "Import OK"
 
-#: src/PostImport.php:366 src/Import.php:178
+#: src/PostImport.php:370 src/Import.php:178
 msgid "Import failed"
 msgstr "Import KO"
 
@@ -118,8 +122,12 @@ msgstr "Import KO"
 msgid "Import in progress"
 msgstr ""
 
-#: src/PostImport.php:891 src/PostImport.php:898
+#: src/PostImport.php:895 src/PostImport.php:902
 msgid "Imported from"
+msgstr ""
+
+#: src/PreImport.php:601
+msgid "Imported without warranty start date: to import again"
 msgstr ""
 
 #: src/PostImport.php:333
@@ -132,7 +140,7 @@ msgstr ""
 msgid "Importing from %s"
 msgstr ""
 
-#: src/PostImport.php:111 front/config.form.php:86
+#: front/config.form.php:86 src/PostImport.php:111
 msgid "Invalid or forbidden URL"
 msgstr ""
 
@@ -147,7 +155,7 @@ msgstr[2] ""
 msgid "Manufacturer"
 msgstr ""
 
-#: src/PreImport.php:594 ⁨standard input⁩:37
+#: src/PreImport.php:597 ⁨standard input⁩:37
 msgid "Manufacturer information"
 msgstr "Informaţii producător"
 
@@ -155,7 +163,7 @@ msgstr "Informaţii producător"
 msgid "Manufacturer web address"
 msgstr "Adresa web producător"
 
-#: src/PreImport.php:396
+#: src/PreImport.php:399
 msgid "Model Number"
 msgstr "Număr model"
 
@@ -171,7 +179,7 @@ msgstr ""
 msgid "New warranty affected by default (Replace if 0)"
 msgstr "Nouă garantie afectată  predefinit  (înlocuiţi dacă 0)"
 
-#: src/PreImport.php:399 src/Config.php:516
+#: src/PreImport.php:402 src/Config.php:516
 msgid "New warranty attached"
 msgstr "Garanţie nouă ataşată"
 
@@ -191,7 +199,7 @@ msgstr "Niciun producător disponibil. Configuraţi cel puţin un producător"
 msgid "No selected element or badly defined operation"
 msgstr ""
 
-#: src/PreImport.php:598
+#: src/PreImport.php:608
 msgid "Not yet imported"
 msgstr "Încă neinportate "
 
@@ -203,7 +211,7 @@ msgstr ""
 msgid "Please activate the plugin"
 msgstr "Activaţi vă rog modulul"
 
-#: ⁨standard input⁩:53 ⁨standard input⁩:31 ⁨standard input⁩:87
+#: ⁨standard input⁩:53 ⁨standard input⁩:87 ⁨standard input⁩:31
 msgctxt "button"
 msgid "Post"
 msgstr ""
@@ -212,7 +220,7 @@ msgstr ""
 msgid "Preconfiguration"
 msgstr ""
 
-#: src/PreImport.php:601
+#: src/PreImport.php:611
 msgid "Problem during the importation"
 msgstr "Probleme la importare"
 
@@ -243,12 +251,12 @@ msgstr ""
 msgid "Server reachable (HTTP %d)"
 msgstr ""
 
-#: src/PreImport.php:398
+#: src/PreImport.php:401
 msgid "Supplier attached"
 msgstr "Furnizpr ataşat"
 
-#: src/PreImport.php:65 src/Profile.php:126 src/Menu.php:52 setup.php:90
-#: front/massiveaction.php:44
+#: front/massiveaction.php:44 setup.php:90 src/Profile.php:126
+#: src/PreImport.php:67 src/Menu.php:52
 msgid "Suppliers import"
 msgid_plural "Suppliers imports"
 msgstr[0] "Import producători"
@@ -263,7 +271,7 @@ msgstr ""
 msgid "Test warranty page"
 msgstr ""
 
-#: src/PreImport.php:557
+#: src/PreImport.php:560
 msgid "The choosen supplier is not recursive"
 msgstr "Furnizorul ales nu este recursiv"
 
@@ -271,7 +279,7 @@ msgstr "Furnizorul ales nu este recursiv"
 msgid "Token URL is empty"
 msgstr ""
 
-#: src/PostImport.php:375
+#: src/PostImport.php:379
 #, php-format
 msgid "Total number of devices imported %s"
 msgstr "Număr total al device - urilor importate %s"
@@ -302,7 +310,7 @@ msgstr ""
 msgid "Warranty page test"
 msgstr ""
 
-#: src/PostImport.php:892 src/PostImport.php:899
+#: src/PostImport.php:896 src/PostImport.php:903
 msgid "With the manufacturersimports plugin"
 msgstr "Cu pluginul manufacturesimports"
 

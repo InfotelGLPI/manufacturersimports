@@ -2,25 +2,24 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
+# 
 # Translators:
 # Xavier CAILLAUD <thetsmr@gmail.com>, 2020
 # Kaya Zeren <kayazeren@gmail.com>, 2026
-#
+# 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 16:38+0000\n"
+"POT-Creation-Date: 2026-12-21 17:55+0000\n"
 "PO-Revision-Date: 2020-11-02 16:09+0000\n"
 "Last-Translator: Kaya Zeren <kayazeren@gmail.com>, 2026\n"
-"Language-Team: Turkish (Turkey) (https://app.transifex.com/infotelGLPI/teams/"
-"12364/tr_TR/)\n"
-"Language: tr_TR\n"
+"Language-Team: Turkish (Turkey) (https://app.transifex.com/infotelGLPI/teams/12364/tr_TR/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Language: tr_TR\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #: src/Config.php:610
@@ -39,7 +38,7 @@ msgstr "İşlemler"
 msgid "Add a comment line"
 msgstr "Açıklama satırı ekle"
 
-#: src/PreImport.php:609
+#: src/PreImport.php:619
 msgid "Already imported"
 msgstr "Zaten içe aktarılmış"
 
@@ -79,7 +78,7 @@ msgstr "Müşteri parolası"
 msgid "Connection failed/data download from manufacturer web site"
 msgstr "Bağlantı kesildi / üreticinin sitesinden veri indirilemedi"
 
-#: src/PostImport.php:89 front/config.form.php:90
+#: front/config.form.php:90 src/PostImport.php:89
 msgid "Curl PHP package not installed"
 msgstr "Curl PHP paketi kurulmamış"
 
@@ -92,15 +91,19 @@ msgstr "Atanmış varsayılan sağlayıcı "
 msgid "Device %d skipped (access denied)"
 msgstr "%d aygıtı atlandı (erişim engellendi)"
 
-#: src/PreImport.php:292
+#: src/PreImport.php:294
 msgid "Devices already imported"
 msgstr "Aygıtlar zaten içe aktarılmış"
 
-#: src/PreImport.php:291
+#: src/PreImport.php:296
+msgid "Devices imported without warranty start date"
+msgstr "Garanti başlangıç tarihi olmadan içe aktarılan aygıtlar"
+
+#: src/PreImport.php:293
 msgid "Devices not imported"
 msgstr "Aygıtlar içe aktarılmadı"
 
-#: src/PreImport.php:293
+#: src/PreImport.php:295
 msgid "Devices with import error"
 msgstr "İçe aktarma sorunları olan aygıtlar"
 
@@ -108,11 +111,11 @@ msgstr "İçe aktarma sorunları olan aygıtlar"
 msgid "Import"
 msgstr "İçe aktar"
 
-#: src/PostImport.php:361 src/Import.php:175
+#: src/PostImport.php:365 src/Import.php:175
 msgid "Import OK"
 msgstr "İçe aktarıldı"
 
-#: src/PostImport.php:366 src/Import.php:178
+#: src/PostImport.php:370 src/Import.php:178
 msgid "Import failed"
 msgstr "İçe aktarılamadı"
 
@@ -120,9 +123,14 @@ msgstr "İçe aktarılamadı"
 msgid "Import in progress"
 msgstr "İçe aktarılıyor"
 
-#: src/PostImport.php:891 src/PostImport.php:898
+#: src/PostImport.php:895 src/PostImport.php:902
 msgid "Imported from"
 msgstr "Şuradan içe aktarıldı"
+
+#: src/PreImport.php:601
+msgid "Imported without warranty start date: to import again"
+msgstr ""
+"Garanti başlangıç tarihi olmadan içe aktarıldı: Yeniden içe aktarmak için"
 
 #: src/PostImport.php:333
 #, php-format
@@ -134,7 +142,7 @@ msgstr "%1$d / %2$d aygıt içe aktarılıyor"
 msgid "Importing from %s"
 msgstr "%s üzerinden içe aktarılıyor"
 
-#: src/PostImport.php:111 front/config.form.php:86
+#: front/config.form.php:86 src/PostImport.php:111
 msgid "Invalid or forbidden URL"
 msgstr "Geçersiz ya da engellenmiş adres"
 
@@ -148,7 +156,7 @@ msgstr[1] "Bağlantılar"
 msgid "Manufacturer"
 msgstr "Üretici"
 
-#: src/PreImport.php:594 ⁨standard input⁩:37
+#: src/PreImport.php:597 ⁨standard input⁩:37
 msgid "Manufacturer information"
 msgstr "Üretici bilgileri"
 
@@ -156,7 +164,7 @@ msgstr "Üretici bilgileri"
 msgid "Manufacturer web address"
 msgstr "Üretici sitesi adresi"
 
-#: src/PreImport.php:396
+#: src/PreImport.php:399
 msgid "Model Number"
 msgstr "Model numarası"
 
@@ -172,7 +180,7 @@ msgstr "Ad"
 msgid "New warranty affected by default (Replace if 0)"
 msgstr "Varsayılan olarak yeni garanti kullanılsın (0 ise değiştirin)"
 
-#: src/PreImport.php:399 src/Config.php:516
+#: src/PreImport.php:402 src/Config.php:516
 msgid "New warranty attached"
 msgstr "Yeni garanti eklendi"
 
@@ -193,7 +201,7 @@ msgstr ""
 msgid "No selected element or badly defined operation"
 msgstr "Seçilmiş bir bileşen veya kötü tanımlanmış bir işlem yok"
 
-#: src/PreImport.php:598
+#: src/PreImport.php:608
 msgid "Not yet imported"
 msgstr "Henüz içe aktarılmamış"
 
@@ -205,7 +213,7 @@ msgstr "İşlem tamamlandı"
 msgid "Please activate the plugin"
 msgstr "Lütfen eklentiyi etkinleştirin"
 
-#: ⁨standard input⁩:53 ⁨standard input⁩:31 ⁨standard input⁩:87
+#: ⁨standard input⁩:53 ⁨standard input⁩:87 ⁨standard input⁩:31
 msgctxt "button"
 msgid "Post"
 msgstr "Gönder"
@@ -214,7 +222,7 @@ msgstr "Gönder"
 msgid "Preconfiguration"
 msgstr "Ön yapılandırma"
 
-#: src/PreImport.php:601
+#: src/PreImport.php:611
 msgid "Problem during the importation"
 msgstr "İçe aktarma sırasında sorun çıktı"
 
@@ -245,12 +253,12 @@ msgstr "Seçim çok büyük, toplu işlem kullanılmıyor."
 msgid "Server reachable (HTTP %d)"
 msgstr "Sunucuya erişilebiliyor (HTTP %d)"
 
-#: src/PreImport.php:398
+#: src/PreImport.php:401
 msgid "Supplier attached"
 msgstr "Atanmış sağlayıcı"
 
-#: src/PreImport.php:65 src/Profile.php:126 src/Menu.php:52 setup.php:90
-#: front/massiveaction.php:44
+#: front/massiveaction.php:44 setup.php:90 src/Profile.php:126
+#: src/PreImport.php:67 src/Menu.php:52
 msgid "Suppliers import"
 msgid_plural "Suppliers imports"
 msgstr[0] "Sağlayıcı içe aktarma"
@@ -264,7 +272,7 @@ msgstr "Bağlantıyı sına"
 msgid "Test warranty page"
 msgstr "Garanti sayfasını sına"
 
-#: src/PreImport.php:557
+#: src/PreImport.php:560
 msgid "The choosen supplier is not recursive"
 msgstr "Seçilmiş sağlayıcı yinelenen türde değil"
 
@@ -272,7 +280,7 @@ msgstr "Seçilmiş sağlayıcı yinelenen türde değil"
 msgid "Token URL is empty"
 msgstr "Kod adresi boş"
 
-#: src/PostImport.php:375
+#: src/PostImport.php:379
 #, php-format
 msgid "Total number of devices imported %s"
 msgstr "Toplam %s aygıt içe aktarıldı"
@@ -303,7 +311,7 @@ msgstr "Garanti içe aktarma (Dell, HP)"
 msgid "Warranty page test"
 msgstr "Garanti sayfası sınaması"
 
-#: src/PostImport.php:892 src/PostImport.php:899
+#: src/PostImport.php:896 src/PostImport.php:903
 msgid "With the manufacturersimports plugin"
 msgstr "manufacturersimports eklentisi ile"
 
