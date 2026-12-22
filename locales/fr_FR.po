@@ -314,9 +314,8 @@ msgstr ""
 "L’API de garantie Lenovo nécessite un identifiant client (sans clé secrète)."
 " Lenovo ne le délivre que sur demande : adressez-vous à votre responsable ou"
 " à votre représentant commercial Lenovo pour demander un identifiant client "
-"(ClientID) pour l’API de garantie au nom de votre entreprise. Sans cet "
-"identifiant, l’importation échouera en raison d’une erreur "
-"d’authentification."
+"ID pour l’API de garantie au nom de votre entreprise. Sans cet identifiant, "
+"l’importation échouera en raison d’une erreur d’authentification."
 
 #: src/PreImport.php:560
 msgid "The choosen supplier is not recursive"
