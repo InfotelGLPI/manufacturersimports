@@ -378,11 +378,6 @@ class Config extends CommonDBTM
                     $this->fields["token_url"] = $infos["token_url"];
                     $this->fields["warranty_url"] = $infos["warranty_url"];
                 }
-
-                if ($suppliername == self::HP || $suppliername == self::DELL) {
-                    $this->fields["supplier_key"] = '123456789';
-                    $this->fields["supplier_secret"] = '987654321';
-                }
                 break;
             default:
                 $this->post_getEmpty();
@@ -453,6 +448,56 @@ class Config extends CommonDBTM
             $input['is_recursive'] = 0;
         }
         return $input;
+    }
+
+    /**
+     * The config of an item is found by its GLPI manufacturer (findConfigForItem()):
+     * it is mandatory, and only one config per manufacturer and entity can apply.
+     *
+     * @param int $manufacturers_id
+     * @param int $entities_id
+     * @param int $exclude_id config being updated
+     *
+     * @return bool
+     */
+    private static function checkManufacturerInput(int $manufacturers_id, int $entities_id, int $exclude_id = 0): bool
+    {
+        if ($manufacturers_id <= 0) {
+            Session::addMessageAfterRedirect(
+                __('The manufacturer is mandatory: the devices are matched by their manufacturer', 'manufacturersimports'),
+                false,
+                ERROR,
+            );
+            return false;
+        }
+
+        $criteria = [
+            'manufacturers_id' => $manufacturers_id,
+            'entities_id'      => $entities_id,
+        ];
+        if ($exclude_id > 0) {
+            $criteria[] = ['NOT' => ['id' => $exclude_id]];
+        }
+        if (static::countConfigs($criteria) > 0) {
+            Session::addMessageAfterRedirect(
+                __('A configuration already exists for this manufacturer in this entity', 'manufacturersimports'),
+                false,
+                ERROR,
+            );
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * @param array $criteria
+     *
+     * @return int number of configs matching the criteria
+     */
+    protected static function countConfigs(array $criteria): int
+    {
+        return countElementsInTable(self::getTable(), $criteria);
     }
 
     public static function getSuppliers()
@@ -595,11 +640,13 @@ class Config extends CommonDBTM
         $row_label   = '';
         $base_url    = '';
         $test_mode   = '';
+        $supplier_help = [];
 
         // Whitelist + class_exists() in one place, like every other call site.
         $supplier_class = self::resolveSupplierClass($supplier_name);
         if ($supplier_class !== null) {
             $supplier_obj = new $supplier_class();
+            $supplier_help = $supplier_obj->getConfigHelp();
             $test_field   = $supplier_obj->getTestUrlField();
             $is_api_test  = ($test_field === 'token_url');
             $test_label   = $is_api_test
@@ -634,6 +681,7 @@ class Config extends CommonDBTM
             'row_label'     => $row_label,
             'base_url'      => $base_url,
             'test_mode'     => $test_mode,
+            'supplier_help' => $supplier_help,
             'action_url'    => self::getFormURL(true),
             'script_url'    => PLUGIN_MANUFACTURERSIMPORTS_WEBDIR . '/scripts/connection-test.js',
             'supplier_key_value'    => $can_edit ? self::decryptSecret($this->fields['supplier_key'] ?? '') : '',
@@ -660,10 +708,22 @@ class Config extends CommonDBTM
             'warranty_url'    => '',
         ];
 
-        $input = self::checkRecursiveInput(
-            $input,
-            (int) ($input['entities_id'] ?? Session::getActiveEntity()),
-        );
+        // The name selects the Manufacturers\* class used for the import.
+        if (self::resolveSupplierClass($input['name'] ?? '') === null) {
+            Session::addMessageAfterRedirect(
+                __('Unknown manufacturer: choose a preconfiguration first', 'manufacturersimports'),
+                false,
+                ERROR,
+            );
+            return false;
+        }
+
+        $entities_id = (int) ($input['entities_id'] ?? Session::getActiveEntity());
+        if (!self::checkManufacturerInput((int) ($input['manufacturers_id'] ?? 0), $entities_id)) {
+            return false;
+        }
+
+        $input = self::checkRecursiveInput($input, $entities_id);
 
         // Encrypt secrets before they reach the database.
         $input['supplier_key']    = self::encryptSecret((string) $input['supplier_key']);
@@ -689,6 +749,21 @@ class Config extends CommonDBTM
             && (int) $input['entities_id'] !== (int) $this->fields['entities_id']
             && !Session::haveAccessToEntity((int) $input['entities_id'])) {
             unset($input['entities_id']);
+        }
+
+        // The name selects the import class: it is set by the preconfiguration only.
+        if (isset($input['name']) && $input['name'] !== $this->fields['name']) {
+            unset($input['name']);
+        }
+
+        if (isset($input['manufacturers_id']) || isset($input['entities_id'])) {
+            $manufacturers_id = (int) ($input['manufacturers_id'] ?? $this->fields['manufacturers_id']);
+            $entities_id      = (int) ($input['entities_id'] ?? $this->fields['entities_id']);
+            if (($manufacturers_id !== (int) $this->fields['manufacturers_id']
+                    || $entities_id !== (int) $this->fields['entities_id'])
+                && !self::checkManufacturerInput($manufacturers_id, $entities_id, (int) $this->fields['id'])) {
+                return false;
+            }
         }
 
         // Only a change to recursive is checked: an already recursive config

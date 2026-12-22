@@ -96,8 +96,6 @@ class Dell extends Manufacturer
             $info['supplier_url']    = "https://www.dell.com/support/home/product-support/servicetag/";
             $info['token_url']       = "https://apigtwb2c.us.dell.com/auth/oauth/v2/token";
             $info['warranty_url']    = "https://apigtwb2c.us.dell.com/PROD/sbil/eapi/v5/asset-entitlements?servicetags=";
-            $info["supplier_key"]    = "123456789";
-            $info["supplier_secret"] = "987654321";
             return $info;
         }
 
@@ -116,6 +114,17 @@ class Dell extends Manufacturer
     public function getTestUrlField(): string
     {
         return 'token_url';
+    }
+
+    /**
+     * @see Manufacturer::getConfigHelp()
+     */
+    public function getConfigHelp(): array
+    {
+        return [
+            'text' => __('The Dell warranty API needs a client id and a client secret. They are issued on the Dell TechDirect portal, from the TechDirect account of your company: ask your manager, or the person in charge of this account, to request access to the warranty API (the approval by Dell can take a few days). Without them, the import fails with an authentication error.', 'manufacturersimports'),
+            'url'  => 'https://techdirect.dell.com',
+        ];
     }
 
     /**

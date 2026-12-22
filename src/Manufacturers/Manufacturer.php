@@ -196,4 +196,14 @@ class Manufacturer extends CommonDBTM
     {
         return 'supplier_url';
     }
+
+    /**
+     * Help shown on the config form: how to get the credentials of the manufacturer API.
+     *
+     * @return array{text?: string, url?: string} empty when the manufacturer needs no credentials
+     */
+    public function getConfigHelp(): array
+    {
+        return [];
+    }
 }

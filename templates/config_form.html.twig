@@ -105,6 +105,21 @@
                 {{ fields.hiddenField('warranty_duration', 0) }}
             {% endif %}
 
+            {# How to get the API credentials (Dell, HP, Lenovo) #}
+            {% if supplier_help is not empty %}
+                <div class="col-12">
+                    <div class="alert alert-info d-flex align-items-start" role="note">
+                        <i class="ti ti-key fs-2 me-2" aria-hidden="true"></i>
+                        <div>
+                            {{ supplier_help.text }}
+                            {% if supplier_help.url is defined %}
+                                <a href="{{ supplier_help.url }}" target="_blank" rel="noopener noreferrer">{{ supplier_help.url }}</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+
             {# Credentials — structure varies by supplier #}
             {% if item.fields['name'] in ['Dell', 'HP'] %}
                 {{ fields.passwordField(

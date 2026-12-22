@@ -65,13 +65,14 @@ class ConfigTest extends TestCase
 
     public function testPrepareInputForAddKeepsAllowedFields(): void
     {
-        $config = new Config();
+        $config = $this->newConfig();
 
         $input = [
-            'name'         => 'Dell',
-            'supplier_url' => 'https://example.com',
-            'entities_id'  => 1,
-            'is_recursive' => 1,
+            'name'             => 'Dell',
+            'manufacturers_id' => 151,
+            'supplier_url'     => 'https://example.com',
+            'entities_id'      => 1,
+            'is_recursive'     => 1,
         ];
 
         $result = $config->prepareInputForAdd($input);
@@ -86,9 +87,9 @@ class ConfigTest extends TestCase
     {
         // Fujitsu/Toshiba/Wortmann configs have no supplier_secret in the form.
         // The column has no DB default, so prepareInputForAdd must supply one.
-        $config = new Config();
+        $config = $this->newConfig();
 
-        $result = $config->prepareInputForAdd(['name' => 'Fujitsu', 'entities_id' => 0]);
+        $result = $config->prepareInputForAdd(['name' => 'Fujitsu', 'manufacturers_id' => 1906, 'entities_id' => 0]);
 
         $this->assertArrayHasKey('supplier_secret', $result);
         $this->assertArrayHasKey('supplier_key', $result);
@@ -99,12 +100,13 @@ class ConfigTest extends TestCase
 
     public function testPrepareInputForAddEncryptsProvidedCredentials(): void
     {
-        $config = new Config();
+        $config = $this->newConfig();
 
         $result = $config->prepareInputForAdd([
-            'name'            => 'Dell',
-            'supplier_key'    => 'my-client-id',
-            'supplier_secret' => 'my-secret',
+            'name'             => 'Dell',
+            'manufacturers_id' => 151,
+            'supplier_key'     => 'my-client-id',
+            'supplier_secret'  => 'my-secret',
         ]);
 
         // Secrets must never be stored in plaintext: prepareInputForAdd encrypts
@@ -117,12 +119,13 @@ class ConfigTest extends TestCase
 
     public function testPrepareInputForAddRemovesUnknownFields(): void
     {
-        $config = new Config();
+        $config = $this->newConfig();
 
         $input = [
-            'name'          => 'Dell',
-            'unknown_field' => 'should_be_removed',
-            'inject_sql'    => "'; DROP TABLE --",
+            'name'             => 'Dell',
+            'manufacturers_id' => 151,
+            'unknown_field'    => 'should_be_removed',
+            'inject_sql'       => "'; DROP TABLE --",
         ];
 
         $result = $config->prepareInputForAdd($input);
@@ -218,5 +221,56 @@ class ConfigTest extends TestCase
         foreach (Config::$types as $classname) {
             $this->assertContains($classname, $types);
         }
+    }
+    public function testPrepareInputForAddRejectsUnknownManufacturerName(): void
+    {
+        $result = $this->newConfig()->prepareInputForAdd(['name' => 'Foo', 'manufacturers_id' => 151]);
+
+        $this->assertFalse($result);
+    }
+
+    public function testPrepareInputForAddRequiresGlpiManufacturer(): void
+    {
+        // Items are matched to their config by manufacturer: without one, the
+        // config would apply to every device having no manufacturer.
+        $result = $this->newConfig()->prepareInputForAdd(['name' => 'Dell', 'manufacturers_id' => 0]);
+
+        $this->assertFalse($result);
+    }
+
+    public function testPrepareInputForAddRejectsSecondConfigInSameEntity(): void
+    {
+        $result = $this->newConfig(1)->prepareInputForAdd(['name' => 'Dell', 'manufacturers_id' => 151, 'entities_id' => 0]);
+
+        $this->assertFalse($result);
+    }
+
+    public function testPreconfigLeavesCredentialsEmpty(): void
+    {
+        foreach ([Config::DELL, Config::HP, Config::LENOVO] as $supplier) {
+            $config = new Config();
+            $config->preconfig($supplier);
+
+            $this->assertArrayNotHasKey('supplier_key', $config->fields, $supplier);
+            $this->assertArrayNotHasKey('supplier_secret', $config->fields, $supplier);
+        }
+    }
+
+    /**
+     * Config whose database lookup of existing configs is replaced by a fixed count.
+     */
+    private function newConfig(int $existing = 0): Config
+    {
+        $config = new class extends Config {
+            public static int $existing = 0;
+
+            protected static function countConfigs(array $criteria): int
+            {
+                return self::$existing;
+            }
+        };
+        $config::$existing = $existing;
+
+        return $config;
     }
 }

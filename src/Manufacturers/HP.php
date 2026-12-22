@@ -63,6 +63,17 @@ class HP extends Manufacturer
         return 'token_url';
     }
 
+    /**
+     * @see Manufacturer::getConfigHelp()
+     */
+    public function getConfigHelp(): array
+    {
+        return [
+            'text' => __('The HP warranty API needs an API key (client id) and a secret. They are issued on the HP Developer portal to an HP business or partner account: ask your manager, or your HP account manager, for access to the Warranty API. Without them, the import fails with an authentication error.', 'manufacturersimports'),
+            'url'  => 'https://developers.hp.com',
+        ];
+    }
+
     public function getSupplierInfo(
         $compSerial = null,
         $otherSerial = null,
@@ -76,8 +87,6 @@ class HP extends Manufacturer
             $info['supplier_url'] = "https://support.hp.com/fr-fr/check-warranty/";
             $info['token_url'] = "https://warranty.api.hp.com/oauth/v1/token";
             $info['warranty_url'] = "https://warranty.api.hp.com/productwarranty/v2/jobs";
-            $info["supplier_key"]    = "123456789";
-            $info["supplier_secret"] = "987654321";
             return $info;
         }
 
