@@ -2,11 +2,11 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
+# 
 # Translators:
 # Xavier CAILLAUD <thetsmr@gmail.com>, 2020
 # Kaya Zeren <kayazeren@gmail.com>, 2026
-#
+# 
 #, fuzzy
 msgid ""
 msgstr ""
@@ -15,17 +15,16 @@ msgstr ""
 "POT-Creation-Date: 2026-12-22 09:02+0000\n"
 "PO-Revision-Date: 2020-11-02 16:09+0000\n"
 "Last-Translator: Kaya Zeren <kayazeren@gmail.com>, 2026\n"
-"Language-Team: Turkish (Turkey) (https://app.transifex.com/infotelGLPI/teams/"
-"12364/tr_TR/)\n"
-"Language: tr_TR\n"
+"Language-Team: Turkish (Turkey) (https://app.transifex.com/infotelGLPI/teams/12364/tr_TR/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Language: tr_TR\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #: src/Config.php:483
 msgid "A configuration already exists for this manufacturer in this entity"
-msgstr ""
+msgstr "Bu birimde bu üretici için zaten bir yapılandırma var"
 
 #: src/Config.php:657
 msgid "API connection test"
@@ -279,12 +278,18 @@ msgstr "Garanti sayfasını sına"
 
 #: src/Manufacturers/Dell.php:125
 msgid ""
-"The Dell warranty API needs a client id and a client secret. They are issued "
-"on the Dell TechDirect portal, from the TechDirect account of your company: "
-"ask your manager, or the person in charge of this account, to request access "
-"to the warranty API (the approval by Dell can take a few days). Without "
-"them, the import fails with an authentication error."
+"The Dell warranty API needs a client id and a client secret. They are issued"
+" on the Dell TechDirect portal, from the TechDirect account of your company:"
+" ask your manager, or the person in charge of this account, to request "
+"access to the warranty API (the approval by Dell can take a few days). "
+"Without them, the import fails with an authentication error."
 msgstr ""
+"Dell garanti API uygulaması için bir istemci kimliği ve bir istemci parolası"
+" gerekir. Bunlar, şirketinizin TechDirect hesabından Dell TechDirect "
+"portalında verilir: Yöneticinizden veya bu hesaptan sorumlu kişiden garanti "
+"API uygulamasına erişme isteğinde bulunmasını isteyin (Dell onayının "
+"verilmesi birkaç gün sürebilir). Bu bilgiler olmadan, içe aktarma bir kimlik"
+" doğrulama hatası ile başarısız olur."
 
 #: src/Manufacturers/HP.php:72
 msgid ""
@@ -293,14 +298,24 @@ msgid ""
 "your manager, or your HP account manager, for access to the Warranty API. "
 "Without them, the import fails with an authentication error."
 msgstr ""
+"HP garanti API uygulaması için bir API anahtarına (istemci kimliği) ve bir "
+"parola gerekir. Bunlar HP geliştirici portalında bir HP işletme veya iş "
+"ortağı hesabına verilir: Yöneticinizden veya HP hesap yöneticinizden Garanti"
+" API uygulamasına erişme izni isteyin. Bu bilgiler olmadan, içe aktarma bir "
+"kimlik doğrulama hatası ile başarısız olur."
 
 #: src/Manufacturers/Lenovo.php:109
 msgid ""
-"The Lenovo warranty API needs a client id (no secret). Lenovo only issues it "
-"on request: ask your manager, or your Lenovo sales representative, to "
+"The Lenovo warranty API needs a client id (no secret). Lenovo only issues it"
+" on request: ask your manager, or your Lenovo sales representative, to "
 "request a Warranty API ClientID for your company. Without it, the import "
 "fails with an authentication error."
 msgstr ""
+"Lenovo garanti API uygulaması için bir istemci kimliği gerekir (parola "
+"gerekmez). Lenovo bunu yalnızca istek üzerine yayınlar: Yöneticinize veya "
+"Lenovo satış temsilcinize şirketiniz için bir Garanti API ClientID bilgisi "
+"istemesini söyleyin. Bu kimlik olmadan, içe aktarma bir kimlik doğrulama "
+"hatası ile başarısız olur."
 
 #: src/PreImport.php:560
 msgid "The choosen supplier is not recursive"
@@ -310,6 +325,7 @@ msgstr "Seçilmiş sağlayıcı yinelenen türde değil"
 msgid ""
 "The manufacturer is mandatory: the devices are matched by their manufacturer"
 msgstr ""
+"Üreticinin belirtilmesi zorunludur: Aygıtları üreticileri ile eşleştirilir"
 
 #: front/config.form.php:81
 msgid "Token URL is empty"
@@ -331,7 +347,7 @@ msgstr "Tümünü bırak"
 
 #: src/Config.php:714
 msgid "Unknown manufacturer: choose a preconfiguration first"
-msgstr ""
+msgstr "Üretici bilinmiyor: Önce bir ön yapılandırma seçin"
 
 #: ⁨standard input⁩:43
 msgctxt "button"
