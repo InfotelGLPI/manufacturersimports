@@ -2,24 +2,25 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-# 
+#
 # Translators:
 # Xavier CAILLAUD <thetsmr@gmail.com>, 2020
 # Kaya Zeren <kayazeren@gmail.com>, 2026
-# 
+#
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 09:02+0000\n"
+"POT-Creation-Date: 2027-01-02 15:16+0000\n"
 "PO-Revision-Date: 2020-11-02 16:09+0000\n"
 "Last-Translator: Kaya Zeren <kayazeren@gmail.com>, 2026\n"
-"Language-Team: Turkish (Turkey) (https://app.transifex.com/infotelGLPI/teams/12364/tr_TR/)\n"
+"Language-Team: Turkish (Turkey) (https://app.transifex.com/infotelGLPI/teams/"
+"12364/tr_TR/)\n"
+"Language: tr_TR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: tr_TR\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #: src/Config.php:483
@@ -82,7 +83,7 @@ msgstr "Müşteri parolası"
 msgid "Connection failed/data download from manufacturer web site"
 msgstr "Bağlantı kesildi / üreticinin sitesinden veri indirilemedi"
 
-#: front/config.form.php:90 src/PostImport.php:89
+#: src/PostImport.php:89 front/config.form.php:90
 msgid "Curl PHP package not installed"
 msgstr "Curl PHP paketi kurulmamış"
 
@@ -146,7 +147,7 @@ msgstr "%1$d / %2$d aygıt içe aktarılıyor"
 msgid "Importing from %s"
 msgstr "%s üzerinden içe aktarılıyor"
 
-#: front/config.form.php:86 src/PostImport.php:111
+#: src/PostImport.php:111 front/config.form.php:86
 msgid "Invalid or forbidden URL"
 msgstr "Geçersiz ya da engellenmiş adres"
 
@@ -217,7 +218,7 @@ msgstr "İşlem tamamlandı"
 msgid "Please activate the plugin"
 msgstr "Lütfen eklentiyi etkinleştirin"
 
-#: ⁨standard input⁩:53 ⁨standard input⁩:87 ⁨standard input⁩:31
+#: ⁨standard input⁩:53 ⁨standard input⁩:31 ⁨standard input⁩:87
 msgctxt "button"
 msgid "Post"
 msgstr "Gönder"
@@ -261,8 +262,8 @@ msgstr "Sunucuya erişilebiliyor (HTTP %d)"
 msgid "Supplier attached"
 msgstr "Atanmış sağlayıcı"
 
-#: front/massiveaction.php:44 setup.php:90 src/Profile.php:126
-#: src/PreImport.php:67 src/Menu.php:52
+#: src/PreImport.php:67 src/Profile.php:126 src/Menu.php:52 setup.php:90
+#: front/massiveaction.php:44
 msgid "Suppliers import"
 msgid_plural "Suppliers imports"
 msgstr[0] "Sağlayıcı içe aktarma"
@@ -278,18 +279,18 @@ msgstr "Garanti sayfasını sına"
 
 #: src/Manufacturers/Dell.php:125
 msgid ""
-"The Dell warranty API needs a client id and a client secret. They are issued"
-" on the Dell TechDirect portal, from the TechDirect account of your company:"
-" ask your manager, or the person in charge of this account, to request "
-"access to the warranty API (the approval by Dell can take a few days). "
-"Without them, the import fails with an authentication error."
+"The Dell warranty API needs a client id and a client secret. They are issued "
+"on the Dell TechDirect portal, from the TechDirect account of your company: "
+"ask your manager, or the person in charge of this account, to request access "
+"to the warranty API (the approval by Dell can take a few days). Without "
+"them, the import fails with an authentication error."
 msgstr ""
-"Dell garanti API uygulaması için bir istemci kimliği ve bir istemci parolası"
-" gerekir. Bunlar, şirketinizin TechDirect hesabından Dell TechDirect "
+"Dell garanti API uygulaması için bir istemci kimliği ve bir istemci parolası "
+"gerekir. Bunlar, şirketinizin TechDirect hesabından Dell TechDirect "
 "portalında verilir: Yöneticinizden veya bu hesaptan sorumlu kişiden garanti "
 "API uygulamasına erişme isteğinde bulunmasını isteyin (Dell onayının "
-"verilmesi birkaç gün sürebilir). Bu bilgiler olmadan, içe aktarma bir kimlik"
-" doğrulama hatası ile başarısız olur."
+"verilmesi birkaç gün sürebilir). Bu bilgiler olmadan, içe aktarma bir kimlik "
+"doğrulama hatası ile başarısız olur."
 
 #: src/Manufacturers/HP.php:72
 msgid ""
@@ -300,14 +301,14 @@ msgid ""
 msgstr ""
 "HP garanti API uygulaması için bir API anahtarına (istemci kimliği) ve bir "
 "parola gerekir. Bunlar HP geliştirici portalında bir HP işletme veya iş "
-"ortağı hesabına verilir: Yöneticinizden veya HP hesap yöneticinizden Garanti"
-" API uygulamasına erişme izni isteyin. Bu bilgiler olmadan, içe aktarma bir "
+"ortağı hesabına verilir: Yöneticinizden veya HP hesap yöneticinizden Garanti "
+"API uygulamasına erişme izni isteyin. Bu bilgiler olmadan, içe aktarma bir "
 "kimlik doğrulama hatası ile başarısız olur."
 
 #: src/Manufacturers/Lenovo.php:109
 msgid ""
-"The Lenovo warranty API needs a client id (no secret). Lenovo only issues it"
-" on request: ask your manager, or your Lenovo sales representative, to "
+"The Lenovo warranty API needs a client id (no secret). Lenovo only issues it "
+"on request: ask your manager, or your Lenovo sales representative, to "
 "request a Warranty API ClientID for your company. Without it, the import "
 "fails with an authentication error."
 msgstr ""

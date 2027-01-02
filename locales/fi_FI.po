@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GLPI Project - manufacturersimports plugin\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 09:02+0000\n"
+"POT-Creation-Date: 2027-01-02 15:16+0000\n"
 "PO-Revision-Date: 2020-01-17 15:32+0000\n"
 "Last-Translator: Kevin HAINRY <kevin.hainry@infotel.com>\n"
 "Language-Team: Finnish (Finland) (http://www.transifex.com/infotelGLPI/"
@@ -80,7 +80,7 @@ msgid "Connection failed/data download from manufacturer web site"
 msgstr ""
 "Yhteysvirhe tai tietojen lataus valmistajan verkkosivustolta ei onnistunut"
 
-#: front/config.form.php:90 src/PostImport.php:89
+#: src/PostImport.php:89 front/config.form.php:90
 msgid "Curl PHP package not installed"
 msgstr "Curl PHP pakettia ei ole asennettu"
 
@@ -143,7 +143,7 @@ msgstr ""
 msgid "Importing from %s"
 msgstr ""
 
-#: front/config.form.php:86 src/PostImport.php:111
+#: src/PostImport.php:111 front/config.form.php:86
 msgid "Invalid or forbidden URL"
 msgstr ""
 
@@ -215,7 +215,7 @@ msgstr ""
 msgid "Please activate the plugin"
 msgstr "Ole hyvä ja aktivoi liitännäinen"
 
-#: ⁨standard input⁩:53 ⁨standard input⁩:87 ⁨standard input⁩:31
+#: ⁨standard input⁩:53 ⁨standard input⁩:31 ⁨standard input⁩:87
 msgctxt "button"
 msgid "Post"
 msgstr ""
@@ -259,8 +259,8 @@ msgstr ""
 msgid "Supplier attached"
 msgstr "Liitetty toimittaja"
 
-#: front/massiveaction.php:44 setup.php:90 src/Profile.php:126
-#: src/PreImport.php:67 src/Menu.php:52
+#: src/PreImport.php:67 src/Profile.php:126 src/Menu.php:52 setup.php:90
+#: front/massiveaction.php:44
 msgid "Suppliers import"
 msgid_plural "Suppliers imports"
 msgstr[0] "Toimitustiedon tuonti"
